@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>El meu segon cervell</title>
+<style>
+:root{--bg:#fffaf5;--card:#fff;--ink:#27304a;--mut:#737a90;--line:#f0e6dc;--acc:#2f6fed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 4vw;background:var(--card);border-bottom:1px solid var(--line)}
+header img{height:30px}nav{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+main{max-width:1100px;margin:auto;padding:28px 4vw}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+button{cursor:pointer}button.p{background:var(--acc);border-color:var(--acc);color:#fff}nav button{border:0}nav button.on{background:#e8f0ff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 12px #6b4a2a0d}
+.prompts{background:#fff0f3}.curs{background:#eafaf3}.rec{background:#fff6da}.alumnes{background:#f3eeff}
+.card h3{margin:0;font-size:1.05rem}.pre{white-space:pre-wrap;max-height:7.5em;overflow:auto;color:var(--mut);font-size:.9rem;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.top{justify-content:space-between;margin-bottom:16px}
+dialog{width:min(640px,94vw);border:0;border-radius:18px;padding:22px;box-shadow:0 20px 60px #0004}
+dialog label{display:block;font-weight:600;margin:10px 0}dialog input,dialog textarea,dialog select{display:block;width:100%;margin-top:4px;font-weight:400}
+.done{text-decoration:line-through;opacity:.55}#msg{color:var(--mut);font-size:.85rem}
+</style></head><body>
+<header><img src="img/logo-digitech.png" alt="Digitech"><nav id="nav"></nav><input id="q" type="search" placeholder="Cerca a tot arreu" aria-label="Cerca"><span id="msg" role="status"></span></header>
+<main id="main"></main><dialog id="dlg"></dialog>
+<script>
+const $=s=>document.querySelector(s),KEY='cervell',MESOS=['Setembre','Octubre','Novembre','Desembre','Gener','Febrer','Març','Abril','Maig','Juny','Juliol'];
+const TABS={inici:'Inici',prompts:'Prompts',curs:'Organització',rec:'Recursos',alumnes:'Alumnes'};
+let cfg,data,sha,tab='inici',busy=false;
+try{cfg=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+function el(t,p={},...c){const n=Object.assign(document.createElement(t),p);n.append(...c.filter(x=>x!=null&&x!==false));return n}
+const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,onclick:f,className:c});
+const say=t=>$('#msg').textContent=t;
+const api=(path,o={},c=cfg)=>fetch(`https://api.github.com/repos/${c.repo}${path}`,{cache:'no-store',...o,headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'}});
+async function load(){
+  const r=await api('');if(!r.ok)throw Error('No puc entrar al repositori. Revisa el nom i la clau.');
+  if(!(await r.json()).private)throw Error('Aquest repositori és públic. Fes-lo privat abans de continuar.');
+  const f=await api('/contents/dades.json');
+  if(f.status===404){data={};sha=undefined}
+  else{if(!f.ok)throw Error('No he pogut llegir les dades ('+f.status+').');const j=await f.json();sha=j.sha;
+    data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}
+  data={prompts:[],curs:[],rec:[],alumnes:[],...data};
+}
+async function save(change){
+  if(busy){alert('Espera: encara estic desant.');return false}
+  busy=true;const before=JSON.stringify(data);change();render();say('Desant…');
+  try{let s='';new TextEncoder().encode(JSON.stringify(data,null,1)).forEach(b=>s+=String.fromCharCode(b));
+    const r=await api('/contents/dades.json',{method:'PUT',body:JSON.stringify({message:'Actualització des de la web',content:btoa(s),sha})});
+    if(!r.ok)throw Error(r.status===409?'Les dades han canviat en una altra pestanya. Recarrega la pàgina.':'Error '+r.status);
+    sha=(await r.json()).content.sha;say('Desat ✓');return true
+  }catch(e){data=JSON.parse(before);render();say('No desat');alert('No s’ha pogut desar. '+e.message);return false}
+  finally{busy=false}
+}
+function form(title,fields,ok){
+  const d=$('#dlg'),inputs={};
+  const f=el('form',{onsubmit:async e=>{e.preventDefault();const v={};for(const k in inputs)v[k]=inputs[k].value.trim();if(await ok(v)!==false)d.close()}},el('h2',{textContent:title}));
+  for(const [k,label,val,type,opts] of fields){
+    const i=type==='area'?el('textarea',{rows:9}):opts?el('select',{},...opts.map(o=>el('option',{textContent:o}))):el('input',{type:type||'text'});
+    i.value=val||(opts?opts[0]:'');i.required=true;inputs[k]=i;f.append(el('label',{},label,i))}
+  f.append(el('div',{className:'row'},el('button',{className:'p',textContent:'Desar'}),btn('Cancel·lar',()=>d.close())));
+  d.replaceChildren(f);d.showModal();
+}
+const FIELDS={
+  prompts:x=>[['t','Títol',x.t],['x','Text (posa {grup}, {tema}, {alumnes}… on vulguis un buit)',x.x,'area']],
+  curs:x=>[['assig','Assignatura',x.assig],['mes','Mes',x.mes,'',MESOS],['t','Tema',x.t]],
+  rec:x=>[['t','Nom',x.t],['url','Enllaç (https://…)',x.url,'url'],['tipus','Tipus',x.tipus,'',['Web','Vídeo','Programa','Altres']]],
+  alumnes:x=>[['t','Grup',x.t],['x','Noms, separats per comes',x.x,'area']]};
+function edit(k,x={}){form(x.id?'Editar':'Afegir',FIELDS[k](x),v=>save(()=>{
+  if(x.id)Object.assign(data[k].find(i=>i.id===x.id),v);else data[k].push({id:Date.now().toString(36),...v})}))}
+async function copy(t,b){try{await navigator.clipboard.writeText(t);b.textContent='Copiat ✓';setTimeout(()=>b.textContent='Copiar',1500)}catch(e){alert('No s’ha pogut copiar.')}}
+function use(p,b){
+  const holes=[...new Set([...p.x.matchAll(/\{([^{}\n]+)\}/g)].map(m=>m[1]))];
+  if(!holes.length)return copy(p.x,b);
+  const groups=data.alumnes.map(a=>a.t);
+  form(p.t,holes.map((h,i)=>['h'+i,h,'','',h==='alumnes'&&groups.length?groups:null]),async v=>{
+    let t=p.x;holes.forEach((h,i)=>{let val=v['h'+i];if(h==='alumnes'&&groups.length)val=data.alumnes.find(a=>a.t===val).x;t=t.split('{'+h+'}').join(val)});
+    await copy(t,b)});
+  $('#dlg button.p').textContent='Copiar';
+}
+function card(k,x){
+  const c=el('article',{className:'card '+k},el('h3',{textContent:x.t,className:x.fet?'done':''}));
+  const actions=el('div',{className:'row'});
+  if(k==='prompts'){c.append(el('div',{className:'pre',textContent:x.x}));const b=btn('Copiar',()=>use(x,b),'p');actions.append(b)}
+  if(k==='alumnes')c.append(el('div',{className:'pre',textContent:x.x}));
+  if(k==='curs'){c.append(el('div',{textContent:x.assig+' · '+x.mes}));actions.append(btn(x.fet?'Desmarcar':'Fet ✓',()=>save(()=>x.fet=!x.fet)))}
+  if(k==='rec'){c.append(el('div',{textContent:x.tipus}));if(/^https?:\/\//i.test(x.url))actions.append(el('a',{href:x.url,target:'_blank',rel:'noopener noreferrer',textContent:'Obrir ↗'}))}
+  if(k==='prompts'||k==='rec'){const s=btn(x.fav?'★':'☆',()=>save(()=>x.fav=!x.fav));s.ariaLabel='Favorit';actions.append(s)}
+  actions.append(btn('Editar',()=>edit(k,x)),btn('Esborrar',()=>{if(confirm('Esborrar «'+x.t+'»?'))save(()=>data[k]=data[k].filter(i=>i.id!==x.id))}));
+  c.append(actions);return c;
+}
+const grid=(k,list)=>el('div',{className:'grid'},...list.map(x=>card(k,x)));
+function section(m,title,k,list,add){
+  m.append(el('div',{className:'row top'},el('h2',{textContent:title}),add&&btn('+ Afegir',()=>edit(k),'p')),list.length?grid(k,list):el('p',{textContent:'Encara no hi ha res.'}));
+}
+function render(){
+  $('#nav').replaceChildren(...Object.entries(TABS).map(([k,t])=>btn(t,()=>{tab=k;$('#q').value='';render()},k===tab?'on':'')),btn('Sortir',()=>{if(confirm('S’esborrarà la clau d’aquest ordinador.')){localStorage.removeItem(KEY);location.reload()}}));
+  const m=$('#main'),q=$('#q').value.toLowerCase().trim();m.replaceChildren();
+  const by=a=>[...a].sort((x,y)=>MESOS.indexOf(x.mes)-MESOS.indexOf(y.mes));
+  if(q){for(const k of ['prompts','curs','rec','alumnes']){const l=data[k].filter(x=>Object.values(x).join(' ').toLowerCase().includes(q));if(l.length)section(m,TABS[k],k,l)}
+    if(!m.children.length)m.textContent='Sense resultats.';return}
+  if(tab==='inici'){const mes=MESOS[(new Date().getMonth()+4)%12]||'';
+    section(m,'Aquest mes toca'+(mes?' ('+mes+')':''),'curs',data.curs.filter(x=>x.mes===mes));
+    for(const k of ['prompts','rec']){const l=data[k].filter(x=>x.fav);if(l.length)section(m,'Favorits · '+TABS[k],k,l)}return}
+  section(m,TABS[tab],tab,tab==='curs'?by(data.curs):data[tab],true);
+}
+async function start(){say('Carregant…');try{await load();say('');render()}catch(e){say('');setup(e.message)}}
+function setup(err){
+  const repo=el('input',{placeholder:'usuari/cervell-dades',value:cfg?.repo||'',required:true}),token=el('input',{type:'password',required:true});
+  $('#main').replaceChildren(el('form',{className:'card',onsubmit:e=>{e.preventDefault();cfg={repo:repo.value.trim(),token:token.value.trim()};localStorage.setItem(KEY,JSON.stringify(cfg));start()}},
+    el('h2',{textContent:'Connecta les teves dades'}),el('label',{},'Repositori privat ',repo),el('label',{},'Clau (token) ',token),el('button',{className:'p',textContent:'Entrar'}),el('div',{textContent:err||''})));
+}
+$('#q').oninput=()=>data&&render();
+cfg?start():setup();
+</script></body></html>
