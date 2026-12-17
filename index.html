@@ -140,6 +140,54 @@ button.p{box-shadow:0 3px 0 var(--blueD)}button.p:active{box-shadow:none;transfo
 .md>*{min-width:0}.md>.tw{padding:12px}
 .md>.tw tbody tr{cursor:pointer}.md>.tw tr.on{background:var(--sel)}
 .md>.tw button{border:0;background:none;padding:0;text-align:left;border-radius:4px}
+
+.tbl td.ck{text-align:center}.tbl td.ck input{width:18px;height:18px;accent-color:var(--blue);cursor:pointer}
+.tbl th:nth-child(n+5):nth-child(-n+7){text-align:center}
+.rdone td:nth-child(-n+4){color:var(--mut)}.rdone td:first-child b{text-decoration:line-through}
+.cadd{flex-direction:row;flex-wrap:wrap;align-items:center;max-width:900px;margin-bottom:18px}
+.cadd input{flex:1 1 280px;min-width:0}.cadd select{flex:0 1 260px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:16px;align-items:start}
+.cg{padding:0;gap:0;overflow:hidden}
+.cg .ch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:#2f2f4f;color:#fff}
+.cg .ch span{background:#ffffff26;border-radius:999px;padding:1px 10px;font-size:.8rem}
+.crow{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line)}.cg .ch+.crow{border-top:0}
+.crow .tic{width:22px;height:22px;flex:none;padding:0;border:2px solid #504f80;border-radius:5px;background:#fff;font-size:0;line-height:1}
+.crow .tic:hover{background:var(--sel)}.crow .tic:hover::after{content:"✓";font-size:.85rem}
+.crow .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.age{font-size:.78rem;border-radius:999px;padding:2px 10px;background:#E3E4ED;white-space:nowrap;color:var(--ink)}
+.age.mid{background:#F6E3A8}.age.old{background:#F4C1BB}
+.mailgrid{display:grid;gap:18px;align-items:start}
+@media(min-width:1000px){.mailgrid{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+.mailbox textarea,.mailbox input{width:100%;margin:0}.mailbox textarea{min-height:150px;resize:vertical}
+.stp{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:6px}
+.stp i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:.8rem}
+.mrow{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.mrow .mt{flex:1;min-width:0}.mrow .mt b{margin-right:8px}
+.mrow .mt p{margin:2px 0 0;color:var(--mut);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow button.p{box-shadow:none}
+.atimer{background:#2f2f4f;color:#fff;border:0;border-radius:16px;padding:28px;align-items:center;text-align:center;gap:18px;margin-bottom:18px}
+.atimer .big{font-size:clamp(4.5rem,13vw,10rem);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.atimer .big.end{color:var(--coral)}
+.atimer .pbar{background:#ffffff26;max-width:720px}.atimer .pbar i{background:var(--sel)}
+.atimer .row{justify-content:center;margin:0}
+.atimer button:not(.p){background:#ffffff1f;color:#fff;border-color:transparent}
+.atimer button.p{background:var(--sel);border-color:var(--sel);color:#1c1c33;box-shadow:none;min-width:140px}
+.atimer input[type=number]{width:5em;text-align:center;color:#121222}.atimer label{color:#e4e3d0;font-size:.88rem}
+.aulabar{margin-bottom:14px}.aulabar select{margin-left:6px}
+.two{display:grid;gap:18px;align-items:start}
+@media(min-width:1000px){.two{grid-template-columns:1fr 1fr}}
+.two .card input[type=number]{width:5em;display:inline-block}
+.out{font-size:2.6rem;font-weight:600;text-align:center;padding:20px;min-height:110px;display:flex;align-items:center;justify-content:center;background:#F3F1DE;border-radius:10px;overflow-wrap:anywhere}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.team{background:#F3F1DE;border-radius:10px;padding:12px 14px}.team b{display:block;color:var(--blueD);margin-bottom:4px}
+:root:fullscreen .out{font-size:4.5rem;min-height:200px}
+.noteadd{max-width:760px;margin-bottom:18px}.noteadd textarea{width:100%;margin:0;resize:vertical}
+.notes{columns:280px;column-gap:16px}
+.note{break-inside:avoid;margin:0 0 16px;padding:16px 18px 10px;border-radius:12px;box-shadow:0 1px 2px #12122214,0 6px 18px #1212220f;display:flex;flex-direction:column;gap:10px}
+.n0{background:#F3F1DE}.n1{background:#DCEBFA}.n2{background:#FADAD6}.n3{background:#E4E3F0}
+.ntxt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;line-height:1.55}
+.note.fet{opacity:.65}.note.fet .ntxt{text-decoration:line-through}
+.nfoot{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.nfoot small{margin-right:auto;color:var(--mut)}
 </style></head><body>
 <header><img src="img/logo-digitech.png" alt="Digitech"><nav id="nav"></nav></header>
 <div class="bar"><input id="q" type="search" placeholder="Cerca al teu segon cervell…" aria-label="Cerca"><span id="msg" role="status"></span></div>
@@ -269,7 +317,7 @@ function render(){
   if(X[tab])return X[tab](m);
   section(m,TABS[tab],tab,data[tab],true);
 }
-async function start(){say('Carregant…');try{await load();say('');render()}catch(e){say('');setup(e.message)}}
+async function start(){say('Carregant…');try{await load();defaults();if(purge())await save(()=>{});say('');render()}catch(e){say('');setup(e.message)}}
 function setup(err){
   const repo=el('input',{placeholder:'usuari/cervell-dades',value:cfg?.repo||'',required:true}),token=el('input',{type:'password',required:true});
   $('#main').replaceChildren(el('form',{className:'card',onsubmit:e=>{e.preventDefault();cfg={repo:repo.value.trim(),token:token.value.trim()};localStorage.setItem(KEY,JSON.stringify(cfg));start()}},
@@ -327,32 +375,35 @@ function trimSel(){if(!trim){const i=TRIM.findIndex(t=>today()<=t[2]);trim=i<0?3
 const chip=(n,t)=>el('span',{className:'chip'},el('b',{textContent:n}),' '+t);
 const kpi=(n,t)=>el('div',{className:'card kpi'},el('b',{textContent:n}),t);
 const tb=(t,f,title)=>Object.assign(btn(t,f,'mini'),{title,ariaLabel:title});
+const rk=(h,n)=>h.grup+'|'+h.t.slice(0,4)+'|'+n;
+const raDone=v=>!!(v&&v.Examen&&v['Pràctica']&&v.Activitats);
+const raFets=h=>(data.ra[h.t.slice(0,4)]||[]).filter(n=>raDone(data.control[rk(h,n)])).length;
 function modCard(h,ses,mine){
- const tot=ses.reduce((s,x)=>s+x.min,0),all=data.curs.filter(x=>matches(x,h)),pend=all.filter(x=>!x.fet),
-  plan=new Map(pla(pend,ses).map(p=>[p.x.id,p])),avg=ses.length?tot/ses.length:0,
+ const rc=h.t.slice(0,4),ras=data.ra[rc]||[],tot=ses.reduce((s,x)=>s+x.min,0),avg=ses.length?tot/ses.length:0,
+  vals=ras.map(n=>({n,k:rk(h,n),v:data.control[rk(h,n)]||{}})),pend=vals.filter(r=>!raDone(r.v)),
+  plan=new Map(pla(pend.map(r=>({id:r.k,h:r.v.h})),ses).map(p=>[p.x.id,p])),
   slots=mine.filter(s=>s.t===h.t&&s.grup===h.grup).sort((p,q)=>DIES.indexOf(p.dia)-DIES.indexOf(q.dia)||p.ini.localeCompare(q.ini)).map(s=>SH[s.dia]+' '+s.ini+'–'+s.fi),
   c=el('article',{className:'card mod'}),key=h.t+'|'+h.grup;paint(c,h.t.slice(0,4));
- const mv=(x,dir)=>save(()=>{const l=data.curs.map((y,j)=>[y,j]).filter(([y])=>matches(y,h)),p=l.findIndex(([y])=>y===x),q=l[p+dir];if(!q)return;const i=data.curs.indexOf(x),j=q[1];[data.curs[i],data.curs[j]]=[data.curs[j],data.curs[i]]});
- c.append(el('div',{className:'row spread'},el('h3',{textContent:h.t+' · '+h.grup}),btn('+ Tema',()=>edit('curs',{assig:h.t}),'p')),
-  el('div',{className:'chips'},chip(fmtH(tot),'de classe'),chip(ses.length,'sessions'),chip(slots.join(' · ')||'—','horari'),chip((all.length-pend.length)+'/'+all.length,'temes fets')));
- if(!all.length)c.append(el('p',{className:'mut',textContent:'Encara no hi ha cap tema. Afegeix-los (les hores són opcionals) i et proposo com repartir-los en les '+ses.length+' sessions que queden.'}));
+ c.append(el('div',{className:'row spread'},el('h3',{textContent:h.t+' · '+h.grup}),btn('Editar llista d’RA',()=>form(h.t,[['r','RA separats per comes',ras.join(', '),'',null,true]],q=>save(()=>data.ra[rc]=q.r.match(/\d+/g)||[])))),
+  el('div',{className:'chips'},chip(raFets(h)+'/'+ras.length,'RA fets'),chip(fmtH(tot),'de classe'),chip(ses.length,'sessions'),chip(slots.join(' · ')||'—','horari')));
+ if(!ras.length)c.append(el('p',{className:'mut',textContent:'Encara no hi ha cap RA en aquest mòdul. Prem «Editar llista d’RA» i escriu els números (ex. 1, 2, 3).'}));
  else{
-  const rows=all.map(x=>{const p=plan.get(x.id),hv=num(x.h);
-   const hrs=x.fet?'':hv>0?fmtH(Math.round(hv*60)):'≈ '+fmtH(Math.round(p.need)),
-    ns=x.fet||!avg?'':'≈ '+(Math.round(p.need/avg*2)/2).toString().replace('.',','),
-    dt=x.fet?'Fet ✓':p.over?'Queda fora':p.start?fd(p.start)+(p.end!==p.start?' → '+fd(p.end):''):'—';
-   return el('tr',{},
-    el('td',{},el('span',{className:x.fet?'done':'',textContent:x.t}),x.mes?el('small',{className:'mut',textContent:' · '+x.mes}):null),
+  const rows=vals.map(r=>{const done=raDone(r.v),p=plan.get(r.k),hv=num(r.v.h);
+   const hrs=done?'':hv>0?fmtH(Math.round(hv*60)):'≈ '+fmtH(Math.round(p.need)),
+    ns=done||!avg?'':'≈ '+(Math.round(p.need/avg*2)/2).toString().replace('.',','),
+    dt=done?'Fet ✓':p.over?'Queda fora':p.start?fd(p.start)+(p.end!==p.start?' → '+fd(p.end):''):'—';
+   const tk=t=>el('td',{className:'ck'},el('input',{type:'checkbox',checked:!!r.v[t],ariaLabel:'RA'+r.n+' · '+t,onchange:e=>save(()=>(data.control[r.k]??={})[t]=e.target.checked)}));
+   return el('tr',{className:done?'rdone':''},
+    el('td',{},el('b',{textContent:'RA'+r.n}),r.v.nom?el('div',{className:'mut',textContent:r.v.nom}):null),
     el('td',{textContent:hrs}),el('td',{textContent:ns}),el('td',{textContent:dt}),
-    el('td',{className:'acts'},tb('Preparar',()=>preparar(x.t,h.t,h.grup),'Preparar classe'),tb(x.fet?'Desmarcar':'Fet ✓',()=>save(()=>x.fet=!x.fet),x.fet?'Desmarcar com a fet':'Marcar com a fet'),tb('↑',()=>mv(x,-1),'Pujar'),tb('↓',()=>mv(x,1),'Baixar'),tb('Editar',()=>edit('curs',x),'Editar'),tb('×',()=>{if(confirm('Esborrar «'+x.t+'»?'))save(()=>data.curs=data.curs.filter(i=>i.id!==x.id))},'Esborrar')))});
-  c.append(el('div',{className:'tw'},el('table',{className:'tbl'},el('thead',{},el('tr',{},...['Tema','Hores','Sessions','Dates',''].map(t=>el('th',{textContent:t})))),el('tbody',{},...rows))));
-  const given=pend.reduce((s,x)=>s+num(x.h)*60,0),free=pend.filter(x=>!(num(x.h)>0)).length;
-  c.append(el('small',{className:'mut',textContent:!pend.length?'Tots els temes d’aquest mòdul estan fets.':given>tot+1?'⚠ Les hores que has fixat ('+fmtH(Math.round(given))+') superen el que queda ('+fmtH(tot)+').':free?'Queden '+pend.length+' temes pendents: '+fmtH(Math.round((tot-given)/free))+' per cada tema sense hores fixades.':'Hores fixades: '+fmtH(Math.round(given))+' de '+fmtH(tot)+' disponibles.'}))}
+    tk('Activitats'),tk('Pràctica'),tk('Examen'),
+    el('td',{className:'acts'},
+     tb('Preparar',()=>preparar('RA'+r.n+(r.v.nom?' · '+r.v.nom:''),h.t,h.grup),'Preparar classe'),
+     tb('Editar',()=>form('RA'+r.n+' · '+h.t,[['nom','Nom del tema (opcional)',r.v.nom,'',null,true],['h','Hores previstes (opcional; si ho deixes buit, les reparteixo jo)',r.v.h,'number',null,true]],q=>save(()=>{const o=data.control[r.k]??={};o.nom=q.nom;if(q.h)o.h=q.h;else delete o.h})),'Editar')))});
+  c.append(el('div',{className:'tw'},el('table',{className:'tbl'},el('thead',{},el('tr',{},...['RA','Hores','Sessions','Dates','Activitats','Pràctica','Examen',''].map(t=>el('th',{textContent:t})))),el('tbody',{},...rows))));
+  const given=pend.reduce((s,r)=>s+num(r.v.h)*60,0),free=pend.filter(r=>!(num(r.v.h)>0)).length;
+  c.append(el('small',{className:'mut',textContent:!pend.length?'Tots els RA d’aquest mòdul estan fets (activitats, pràctica i examen).':given>tot+1?'⚠ Les hores que has fixat ('+fmtH(Math.round(given))+') superen el que queda ('+fmtH(tot)+').':free?'Queden '+pend.length+' RA pendents: '+fmtH(Math.round((tot-given)/free))+' per cada RA sense hores fixades. Un RA es dona per fet quan tens marcades les tres caselles.':'Hores fixades: '+fmtH(Math.round(given))+' de '+fmtH(tot)+' disponibles.'}))}
  if(ses.length)c.append(el('details',{open:opn.has(key),ontoggle:e=>{e.target.open?opn.add(key):opn.delete(key)}},el('summary',{textContent:'Veure les '+ses.length+' sessions'}),el('div',{className:'chips'},...ses.map(s=>el('span',{className:'chip',textContent:sd(s.day)+' · '+s.ini+' ('+fmtH(s.min)+')'})))));
- const rc=h.t.slice(0,4),ras=data.ra[rc]||[];
- c.append(el('h4',{textContent:'Control per RA'}));
- for(const n of ras){const k=h.grup+'|'+rc+'|'+n,v=data.control[k]||{};c.append(el('div',{className:'row ra'},el('b',{textContent:'RA'+n}),...['Examen','Pràctica','Activitats'].map(t=>el('label',{},el('input',{type:'checkbox',checked:!!v[t],onchange:e=>save(()=>(data.control[k]??={})[t]=e.target.checked)}),' '+t))))}
- c.append(btn('Editar RA',()=>form(h.t,[['r','RA separats per comes',(data.ra[rc]||[]).join(', '),'',null,true]],q=>save(()=>data.ra[rc]=q.r.match(/\d+/g)||[]))));
  return c}
 let modSel='';
 function planView(m,from,to){const t0=today(),a=t0>from?t0:from;
@@ -360,14 +411,12 @@ function planView(m,from,to){const t0=today(),a=t0>from?t0:from;
  const mine=data.horari.filter(h=>(!h.des||h.des<=to)&&(!h.fins||h.fins>=from));
  const keys=[...new Map(mine.filter(h=>/^0\d{3}/.test(h.t)).map(h=>[h.t+'|'+h.grup,h])).values()].sort((x,y)=>x.t.localeCompare(y.t)||(x.grup||'').localeCompare(y.grup||''));
  if(!keys.length)return m.append(el('p',{textContent:'No hi ha cap mòdul a l’horari d’aquest trimestre. Importa’l a «Horari i festius».'}));
- const per=keys.map(h=>({h,ses:sessions(h,a,to)})),tm=per.reduce((s,p)=>s+p.ses.reduce((q,x)=>q+x.min,0),0),ns=per.reduce((s,p)=>s+p.ses.length,0);
+ const per=keys.map(h=>({h,ses:sessions(h,a,to)}));
  if(!per.some(p=>p.h.t+'|'+p.h.grup===modSel))modSel=per[0].h.t+'|'+per[0].h.grup;
- const files=per.map(p=>{const k=p.h.t+'|'+p.h.grup,all=data.curs.filter(x=>matches(x,p.h)),rc=p.h.t.slice(0,4),ras=data.ra[rc]||[],fets=ras.reduce((q,n)=>q+Object.values(data.control[p.h.grup+'|'+rc+'|'+n]||{}).filter(Boolean).length,0);
-  return el('tr',{className:k===modSel?'on':'',onclick:()=>{modSel=k;render()}},el('td',{},el('button',{type:'button',textContent:p.h.t+' · '+p.h.grup,ariaPressed:String(k===modSel)})),el('td',{textContent:p.ses.length}),el('td',{textContent:all.filter(x=>x.fet).length+'/'+all.length}),el('td',{textContent:fets+'/'+ras.length*3}))}),sel=per.find(p=>p.h.t+'|'+p.h.grup===modSel);
+ const files=per.map(p=>{const k=p.h.t+'|'+p.h.grup,n=(data.ra[p.h.t.slice(0,4)]||[]).length;
+  return el('tr',{className:k===modSel?'on':'',onclick:()=>{modSel=k;render()}},el('td',{},el('button',{type:'button',textContent:p.h.t+' · '+p.h.grup,ariaPressed:String(k===modSel)})),el('td',{textContent:p.ses.length}),el('td',{textContent:raFets(p.h)+'/'+n}))}),sel=per.find(p=>p.h.t+'|'+p.h.grup===modSel);
  m.append(el('p',{className:'mut',textContent:'Queden '+scan(a,to).nd+' dies de classe aquest trimestre.'}),
-  el('div',{className:'md'},el('div',{className:'card tw'},el('table',{className:'tbl'},el('thead',{},el('tr',{},...['Mòdul','Sessions','Temes','RA'].map(t=>el('th',{textContent:t})))),el('tbody',{},...files))),modCard(sel.h,sel.ses,mine)));
- const lost=data.curs.filter(x=>!keys.some(h=>matches(x,h)));
- if(lost.length)section(m,'Temes d’altres trimestres o sense mòdul','curs',lost,false)}
+  el('div',{className:'md'},el('div',{className:'card tw'},el('table',{className:'tbl'},el('thead',{},el('tr',{},...['Mòdul','Sessions','RA fets'].map(t=>el('th',{textContent:t})))),el('tbody',{},...files))),modCard(sel.h,sel.ses,mine)))}
 function horariView(m,from,to){
  m.append(el('div',{className:'row'},btn('+ Afegir classe',()=>edit('horari'),'p'),btn('Importar horari (.json)',importar)));
  const mine=data.horari.filter(h=>(!h.des||h.des<=to)&&(!h.fins||h.fins>=from));
@@ -391,17 +440,31 @@ const X={
   groups(m,'d',data.diari,x=>[x.mod,x.grup].filter(Boolean).join(' · ')||'Sense assignatura',(a,b)=>(a.data+(a.ini||'')).localeCompare(b.data+(b.ini||'')),'diari')},
  tasques:m=>section(m,'Tasques, notes i idees','tasques',[...data.tasques].sort((a,b)=>!!a.fet-!!b.fet||rank(a)-rank(b)),true),
  fitxes:m=>{section(m,'Fitxes per tema','fitxes',data.fitxes,true);head(m,'Arxius solts');m.append(files(''))},
- paperera:m=>{head(m,'Paperera');m.append(el('div',{className:'grid'},...data.paperera.map(p=>el('article',{className:'card'},el('h3',{textContent:p.item.t||p.item.mod||'Element'}),el('small',{textContent:TABS[p.k]||p.k}),btn('Recuperar',()=>save(()=>{data[p.k].push(p.item);data.paperera=data.paperera.filter(i=>i!==p)}))))))},
- aula:m=>{head(m,'Eines d’aula',btn('Projectar a pantalla completa',()=>document.documentElement.requestFullscreen(),'fs'));
-  const out=el('div',{className:'card',style:'font-size:1.8rem;white-space:pre-wrap'}),min=el('input',{type:'number',value:5,min:1,ariaLabel:'Minuts'}),sel=el('select',{ariaLabel:'Grup'},...G().map(g=>el('option',{textContent:g}))),n=el('input',{type:'number',value:3,min:2,ariaLabel:'Persones per grup'});
-  const names=()=>(data.alumnes.find(a=>a.t===sel.value)?.x||'').replace(/\([^)]*\)/g,'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>[Math.random(),s]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
-  m.append(el('div',{className:'row top'},min,btn('Temporitzador (min)',()=>{clearInterval(window.tm);const end=Date.now()+min.value*6e4,tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));out.textContent=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Temps!';if(!s)clearInterval(window.tm)};tick();window.tm=setInterval(tick,500)})),
-   el('div',{className:'row top'},sel,btn('Alumne a l’atzar',()=>{clearInterval(window.tm);out.textContent=names()[0]||'Sense noms'}),n,btn('Fer grups',()=>{clearInterval(window.tm);const l=names(),s=Math.max(2,+n.value),k=Math.max(1,Math.floor(l.length/s)),g=Array.from({length:k},()=>[]);l.forEach((x,i)=>g[i%k].push(x));out.textContent=g.map((a,i)=>'Grup '+(i+1)+': '+a.join(', ')).join('\n')})),out)}};
+ paperera:m=>{head(m,'Paperera');m.append(el('p',{className:'mut',textContent:'Els elements s’eliminen definitivament als 7 dies.'}));m.append(el('div',{className:'grid'},...data.paperera.map(p=>el('article',{className:'card'},el('h3',{textContent:p.item.t||p.item.mod||'Element'}),el('small',{textContent:(TABS[p.k]||p.k)+' · '+trashDies(p)}),btn('Recuperar',()=>save(()=>{data[p.k].push(p.item);data.paperera=data.paperera.filter(i=>i!==p)}))))))},
+ };
 function groups(m,ns,list,key,cmp,k){const g=new Map();for(const x of list){const n=key(x);if(!g.has(n))g.set(n,[]);g.get(n).push(x)}
  for(const [n,l] of [...g].sort((a,b)=>a[0].localeCompare(b[0])))m.append(el('details',{className:'grp',open:!shut.has(ns+n),ontoggle:e=>{e.target.open?shut.delete(ns+n):shut.add(ns+n)}},el('summary',{textContent:n+' · '+l.length}),grid(k,l.sort(cmp))))}
-function corrs(m){m.append(el('div',{className:'row top'},el('h2',{textContent:'Correccions pendents'}),btn('+ Afegir',()=>edit('corr'),'p')));
- if(!data.corr.length)return m.append(el('p',{className:'mut',textContent:'Encara no hi ha res.'}));
- groups(m,'c',data.corr,x=>x.mod||x.grup||'Sense mòdul',(a,b)=>(a.des||'').localeCompare(b.des||''),'corr')}
+let corrMod='';
+function corrs(m){
+ const ms=[...new Set([...mods().map(h=>h.t),...data.corr.map(x=>x.mod)].filter(Boolean))].sort();
+ const t=el('input',{ariaLabel:'Què has de corregir',placeholder:'Afegeix una correcció (ex. A3 - RA2 Qui ha entrat?)'}),
+  s=el('select',{ariaLabel:'Mòdul',onchange:e=>{corrMod=e.target.value}},...ms.map(x=>el('option',{textContent:x})));
+ if(ms.includes(corrMod))s.value=corrMod;
+ const add=()=>{const v=t.value.trim();if(!v)return t.focus();corrMod=s.value;save(()=>data.corr.push({id:uid(),t:v,mod:s.value,des:today()}))};
+ t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
+ const n=data.corr.length,vell=Math.max(0,...data.corr.map(x=>days(x.des)||0));
+ m.append(el('div',{className:'row top'},el('h2',{textContent:'Correccions pendents'}),el('span',{className:'chip',textContent:n?n+(n===1?' pendent':' pendents')+(vell>0?' · la més antiga fa '+vell+(vell===1?' dia':' dies'):''):'Tot al dia ✓'})),
+  el('div',{className:'card cadd'},t,s,btn('+ Afegir',add,'p')));
+ const g=new Map();for(const x of data.corr){const k=x.mod||x.grup||'Sense mòdul';if(!g.has(k))g.set(k,[]);g.get(k).push(x)}
+ m.append(el('div',{className:'cgrid'},...[...g].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,l])=>
+  el('section',{className:'card cg'},el('div',{className:'ch'},el('b',{textContent:k}),el('span',{textContent:l.length})),
+   ...l.sort((a,b)=>(a.des||'').localeCompare(b.des||'')).map(x=>{const d=days(x.des)||0;
+    return el('div',{className:'crow'},
+     Object.assign(btn('Corregit',()=>save(()=>data.corr=data.corr.filter(i=>i!==x)),'tic'),{title:'Marcar com a corregit',ariaLabel:'Corregit: '+x.t}),
+     el('div',{className:'tx',textContent:x.t}),
+     el('span',{className:'age'+(d>=7?' old':d>=3?' mid':''),textContent:d<=0?'avui':'fa '+d+(d===1?' dia':' dies')}),
+     tb('Editar',()=>edit('corr',x),'Editar'),
+     tb('×',()=>{if(confirm('Esborrar «'+x.t+'»?'))save(()=>data.corr=data.corr.filter(i=>i!==x))},'Esborrar'))})))))}
 function scan(from,to){const res=new Map(),t0=today(),nowM=mn(hm(new Date()));let nd=0;
  for(const d=new Date(from+'T12:00:00'),e=new Date(to+'T12:00:00');d<=e;d.setDate(d.getDate()+1)){const day=iso(d);let any=false;
   for(const h of dayList(d)){if(!/^0\d{3}/.test(h.t))continue;let a=mn(h.ini),b=mn(h.fi);if(day===t0)a=Math.max(a,nowM);if(b<=a)continue;any=true;
@@ -443,8 +506,8 @@ X.pomodoro=m=>{head(m,'Pomodoro');const l=pLeft(),n=PO.nd===today()?PO.n:0;
   el('div',{className:'row'},preset(25,5),preset(50,10),num_('w','Treball'),num_('r','Descans')),
   el('small',{textContent:(pMsg?pMsg+' · ':'')+'Pomodoros completats avui: '+n})))};
 $('#nav').before(el('button',{id:'pomoMini',type:'button',hidden:true,onclick:()=>{tab='pomodoro';$('#q').value='';data&&render()}}));
-try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),500)'],{type:'text/javascript'})));w.onmessage=pTick;w.onerror=()=>setInterval(pTick,500)}catch(e){setInterval(pTick,500)}
-document.addEventListener('visibilitychange',pTick);pPaint();
+try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),500)'],{type:'text/javascript'})));w.onmessage=tickAll;w.onerror=()=>setInterval(tickAll,500)}catch(e){setInterval(tickAll,500)}
+document.addEventListener('visibilitychange',tickAll);pPaint();
 function summary(m){const d=new Date(),now=dayList(d).find(h=>h.ini<=hm(d)&&h.fi>hm(d)),week=data.cal.filter(x=>days(x.des)<=0&&days(x.des)>=-7);
  m.append(el('p',{textContent:'Avui: '+dayList(d).length+' blocs · '+week.length+' dates en 7 dies · '+data.corr.length+' correccions pendents'}));
  section(m,now?.t==='Coordinació'?'Hora de coordinació: tasques':'Tasques pendents','tasques',pendents().slice(0,6))}
@@ -470,13 +533,41 @@ function avisMail(m){const h=slotMail();if(!h)return;
  m.append(el('div',{className:'card next'},el('h3',{textContent:'Moment de correu'}),el('div',{textContent:'Respon, apunta-ho com a tasca o arxiva-ho. Després, tanca el correu.'}),el('div',{className:'row'},btn('Obrir respostes',()=>go('correu'),'p'),btn('Fet ✓',()=>save(()=>data.mail.fet=today()+' '+h)))))}
 const clip=async(t,b)=>{try{await navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='Copiat ✓';setTimeout(()=>b.textContent=o,1500)}catch(e){alert('No s’ha pogut copiar.')}};
 X.tasques=m=>section(m,'Tasques','tasques',data.tasques.filter(x=>x.tipus==='Tasca').sort((a,b)=>!!a.fet-!!b.fet||urg(a)-urg(b)||rank(a)-rank(b)),true);
-X.notes=m=>{m.append(el('div',{className:'row top'},el('h2',{textContent:'Notes'}),btn('+ Afegir',()=>edit('tasques',{tipus:'Nota'}),'p')),grid('tasques',data.tasques.filter(x=>x.tipus!=='Tasca')))};
+const noteCard=x=>{const k=[...String(x.id)].reduce((a,c)=>a+c.charCodeAt(0),0)%4;
+ return el('article',{className:'note n'+k+(x.fet?' fet':'')},el('div',{className:'ntxt',textContent:x.t}),
+  el('div',{className:'nfoot'},el('small',{textContent:x.tipus}),
+   tb(x.fet?'Desmarcar':'Fet ✓',()=>save(()=>x.fet=!x.fet),x.fet?'Desmarcar':'Marcar com a feta'),
+   tb('Editar',()=>edit('tasques',x),'Editar'),
+   tb('Esborrar',()=>{if(confirm('Esborrar aquesta nota?'))save(()=>data.tasques=data.tasques.filter(i=>i!==x))},'Esborrar')))};
+X.notes=m=>{
+ const all=data.tasques.filter(x=>x.tipus!=='Tasca'),act=all.filter(x=>!x.fet),fets=all.filter(x=>x.fet);
+ const ta=el('textarea',{rows:2,ariaLabel:'Nova nota',placeholder:'Escriu una nota o una idea…'}),ty=el('select',{ariaLabel:'Tipus'},...['Nota','Idea curs vinent'].map(t=>el('option',{textContent:t})));
+ const add=()=>{const v=ta.value.trim();if(!v)return ta.focus();save(()=>data.tasques.push({id:uid(),t:v,tipus:ty.value,prio:'Normal'}))};
+ ta.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();add()}};
+ head(m,'Notes');
+ m.append(el('div',{className:'card noteadd'},ta,el('div',{className:'row'},ty,btn('Desar nota',add,'p'),el('small',{className:'mut',textContent:'Ctrl + Enter per desar'}))),
+  act.length?el('div',{className:'notes'},...act.map(noteCard)):el('p',{className:'mut',textContent:'Cap nota activa.'}));
+ if(fets.length)m.append(el('details',{className:'grp',open:opn.has('nfetes'),ontoggle:e=>{e.target.open?opn.add('nfetes'):opn.delete('nfetes')}},el('summary',{textContent:'Notes fetes · '+fets.length}),el('div',{className:'notes'},...fets.map(noteCard))))};
+let mcat='';
 X.correu=m=>{
- const inp=el('textarea',{rows:5,ariaLabel:'Correu rebut',placeholder:'Enganxa aquí el correu (treu abans noms i dades d’alumnes)'}),idea=el('input',{ariaLabel:'Què vols respondre',placeholder:'Què vols respondre, en poques paraules'});
+ const inp=el('textarea',{rows:6,ariaLabel:'Correu rebut',placeholder:'Enganxa aquí el correu (treu abans noms i dades d’alumnes)'}),idea=el('input',{ariaLabel:'Què vols respondre',placeholder:'Ex.: que sí, que pot entregar dilluns'});
  const b=btn('Copiar petició per a la IA',()=>clip('Sóc professora de FP. Escriu-me una resposta breu, amable i clara a aquest correu, en el mateix idioma. Vull dir: '+idea.value+'\n\nCorreu:\n'+inp.value,b),'p');
- m.append(el('h2',{textContent:'Correu'}),el('div',{className:'card'},inp,idea,el('div',{className:'row'},b)),
-  el('div',{className:'row'},btn('Canviar hores ('+data.mail.h1+' i '+data.mail.h2+')',()=>form('Hores de correu',[['h1','Primera',data.mail.h1,'time'],['h2','Segona',data.mail.h2,'time']],v=>save(()=>Object.assign(data.mail,v))))),
-  el('div',{className:'row top'},el('h2',{textContent:'Respostes tipus'}),btn('+ Afegir',()=>edit('prompts',{kind:'Resposta de correu'}),'p')),grid('prompts',data.prompts.filter(p=>p.kind==='Resposta de correu')))};
+ const u=uses(),all=data.prompts.filter(p=>p.kind==='Resposta de correu'),cats=[...new Set(all.map(p=>p.cat).filter(Boolean))];
+ if(mcat&&!cats.includes(mcat))mcat='';
+ const l=all.filter(p=>!mcat||p.cat===mcat).sort((a,b)=>(u[b.id]||0)-(u[a.id]||0));
+ const row=p=>{const cb=btn('Copiar',()=>{uses(p.id);use(p,cb)},'p');
+  return el('div',{className:'mrow'},el('div',{className:'mt'},el('b',{textContent:p.t}),p.cat?el('small',{className:'chip',textContent:p.cat}):null,el('p',{textContent:p.x.replace(/\s+/g,' ')})),cb,
+   tb('Editar',()=>edit('prompts',p),'Editar'),tb('×',()=>{if(confirm('Esborrar «'+p.t+'»?'))save(()=>data.prompts=data.prompts.filter(i=>i.id!==p.id))},'Esborrar'))};
+ m.append(el('div',{className:'row top'},el('h2',{textContent:'Correu'}),el('span',{className:'chip',textContent:'Moments de correu: '+data.mail.h1+' i '+data.mail.h2}),
+   btn('Canviar hores',()=>form('Hores de correu',[['h1','Primera',data.mail.h1,'time'],['h2','Segona',data.mail.h2,'time']],v=>save(()=>Object.assign(data.mail,v))))),
+  el('div',{className:'mailgrid'},
+   el('section',{className:'card mailbox'},el('h3',{textContent:'Respondre amb IA'}),
+    el('div',{className:'stp'},el('i',{textContent:'1'}),'Enganxa el correu'),inp,
+    el('div',{className:'stp'},el('i',{textContent:'2'}),'Digues què vols respondre'),idea,
+    el('div',{className:'stp'},el('i',{textContent:'3'}),'Copia i enganxa-ho a la IA'),el('div',{className:'row'},b)),
+   el('section',{className:'card'},el('div',{className:'row spread'},el('h3',{textContent:'Respostes tipus'}),btn('+ Afegir',()=>edit('prompts',{kind:'Resposta de correu'}),'p')),
+    cats.length>1?el('div',{className:'chips'},...['',...cats].map(k=>btn(k||'Totes',()=>{mcat=k;render()},k===mcat?'p':''))):null,
+    ...(l.length?l.map(row):[el('p',{className:'mut',textContent:'Encara no hi ha respostes tipus.'})]))))};
 function formCom(x={}){form('Comentari',[['t','Comentari',x.t,'area'],['mod','Mòdul (opcional)',x.mod,'',null,true]],v=>save(()=>{if(x.id)Object.assign(data.coms.find(c=>c.id===x.id),v);else data.coms.push({id:uid(),...v})}))}
 function formRub(x={}){form('Rúbrica',[['t','Nom de la pràctica',x.t],['c','Un criteri per línia, amb els punts: Estructura = 4',x.c,'area']],v=>save(()=>{if(x.id)Object.assign(data.rubs.find(r=>r.id===x.id),v);else data.rubs.push({id:uid(),...v})}))}
 const del=(k,x)=>btn('Esborrar',()=>{if(confirm('Esborrar «'+x.t+'»?'))save(()=>data[k]=data[k].filter(i=>i.id!==x.id))});
@@ -509,11 +600,54 @@ async function preparar(tema,mod,grup,notes){
  if(!data.fitxes.some(f=>f.t===tema&&f.mod===mod))await save(()=>data.fitxes.push({id:uid(),t:tema,mod:mod||'',notes:'',url:''}));
  alert('Prompt copiat. Enganxa’l a la IA i adjunta-hi el PDF. Després puja el .pptx a Material, a la fitxa «'+tema+'».')}
 function defaults(){for(const k of ['cal','corr','tasques','fitxes','arxius','paperera'])data[k]??=[];for(const k of ['coms','rubs'])data[k]??=[];data.mail??={h1:'10:00',h2:'17:00',fet:''};data.control??={};data.ra??={}}
-function trash(old){for(const k of ['prompts','curs','rec','alumnes','diari','horari','festius','cal','tasques','fitxes','coms','rubs'])for(const item of old[k]||[])if(!data[k].some(i=>i.id===item.id))data.paperera.unshift({k,item});data.paperera.length=Math.min(data.paperera.length,50)}
+function trash(old){for(const k of ['prompts','curs','rec','alumnes','diari','horari','festius','cal','tasques','fitxes','coms','rubs'])for(const item of old[k]||[])if(!data[k].some(i=>i.id===item.id))data.paperera.unshift({k,item,d:Date.now()});data.paperera.length=Math.min(data.paperera.length,50)}
 $('#nav').before(el('button',{className:'p fs',textContent:'+ Apuntar',id:'apunta',onclick:()=>data&&edit('tasques')}));
 function importar(){const i=el('input',{type:'file',accept:'.json'});i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());await save(()=>j.horari.forEach(h=>{if(!data.horari.some(o=>o.id===h.id))data.horari.push(h)}))}catch(e){alert('Fitxer no vàlid.')}};i.click()}
 function importarPrompts(){const i=el('input',{type:'file',accept:'.json'});i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(!Array.isArray(j.prompts))throw 0;await save(()=>j.prompts.forEach(p=>{const o=data.prompts.find(x=>x.id===p.id);if(o)Object.assign(o,p);else data.prompts.push(p)}))}catch(e){alert('Fitxer no vàlid.')}};i.click()}
 {const a=$('#msg');let t;new MutationObserver(()=>{clearTimeout(t);a.classList.remove('fora');if(a.textContent.startsWith('Desat'))t=setTimeout(()=>a.classList.add('fora'),2000)}).observe(a,{childList:true,characterData:true,subtree:true})}
+
+// Paperera: res no hi dura més de 7 dies
+function purge(){const n=data.paperera.length,lim=Date.now()-6048e5;let ch=false;
+ data.paperera.forEach(p=>{if(!p.d){p.d=Date.now();ch=true}});data.paperera=data.paperera.filter(p=>p.d>lim);return ch||data.paperera.length!==n}
+const trashDies=p=>{const n=Math.max(0,Math.ceil((p.d+6048e5-Date.now())/864e5));return n<=0?'s’elimina avui':'s’elimina en '+n+(n===1?' dia':' dies')};
+// Aula: temporitzador editable, alumne a l'atzar i grups
+let AT={total:3e5,left:3e5,run:false,end:0,snd:true,done:false},aGrp='',aSize=3,aPick='',aTeams=null,aSeen={};
+const aLeft=()=>AT.run?Math.max(0,AT.end-Date.now()):AT.left;
+function tickAll(){pTick();aTick()}
+function aPaint(){const t=$('#aulaT');if(!t)return;const l=aLeft();t.textContent=AT.done?'Temps!':fmt(l);t.classList.toggle('end',AT.done);
+ const b=$('#aulaB');if(b)b.style.width=Math.min(100,AT.total?100*(1-l/AT.total):100)+'%';
+ const p=$('#aulaP');if(p)p.textContent=AT.run?'Pausar':AT.done?'Tornar a començar':l<AT.total?'Continuar':'Iniciar'}
+function aTick(){if(AT.run&&AT.end<=Date.now()){AT.run=false;AT.left=0;AT.done=true;if(AT.snd)beep();if(data&&tab==='aula'&&!$('#dlg').open)return render()}aPaint()}
+const aNames=()=>(data.alumnes.find(a=>a.t===aGrp)?.x||'').replace(/\([^)]*\)/g,'').split(',').map(s=>s.trim()).filter(Boolean);
+X.aula=m=>{
+ if(!G().includes(aGrp))aGrp=G()[0]||'';
+ head(m,'Aula',btn('Projectar a pantalla completa',()=>document.documentElement.requestFullscreen(),'fs'));
+ const ag=f=>{f();aPaint();render()};
+ const set=ms=>ag(()=>{AT.run=false;AT.total=AT.left=Math.max(1e3,ms);AT.done=false});
+ const add=ms=>{if(AT.run)AT.end=Math.max(Date.now(),AT.end+ms);else AT.left=Math.max(0,AT.left+ms);AT.total=Math.max(AT.total,aLeft());AT.done=false;aPaint()};
+ const go=()=>{if(AT.run){AT.left=aLeft();AT.run=false}else{if(AT.done||AT.left<=0)AT.left=AT.total;AT.done=false;AT.end=Date.now()+AT.left;AT.run=true;audio()}aPaint()};
+ const minI=el('input',{type:'number',min:0,max:600,value:Math.floor(AT.total/6e4),ariaLabel:'Minuts'}),secI=el('input',{type:'number',min:0,max:59,value:Math.round(AT.total%6e4/1e3),ariaLabel:'Segons'});
+ const timer=el('section',{className:'card atimer'},
+  el('div',{id:'aulaT',className:'big'+(AT.done?' end':''),textContent:AT.done?'Temps!':fmt(aLeft())}),
+  el('div',{className:'pbar'},el('i',{id:'aulaB',style:'width:0'})),
+  el('div',{className:'row'},Object.assign(btn('Iniciar',go,'p'),{id:'aulaP'}),btn('Reiniciar',()=>ag(()=>{AT.run=false;AT.left=AT.total;AT.done=false})),btn('− 1 min',()=>add(-6e4)),btn('+ 1 min',()=>add(6e4)),btn('+ 30 s',()=>add(3e4))),
+  el('div',{className:'row'},...[1,2,3,5,10,15,20,30].map(n=>btn(n+' min',()=>set(n*6e4)))),
+  el('div',{className:'row'},el('label',{},'Minuts ',minI),el('label',{},'Segons ',secI),btn('Posar temps',()=>set((+minI.value||0)*6e4+(+secI.value||0)*1e3)),
+   el('label',{},el('input',{type:'checkbox',checked:AT.snd,onchange:e=>{AT.snd=e.target.checked}}),' So al final')));
+ const sel=el('select',{ariaLabel:'Grup',onchange:e=>{aGrp=e.target.value;aPick='';aTeams=null;render()}},...G().map(g=>el('option',{textContent:g})));sel.value=aGrp;
+ const l=aNames(),seen=aSeen[aGrp]?.size||0;
+ const pick=()=>{if(!l.length){aPick='Sense noms';return render()}const s=aSeen[aGrp]??=new Set();let r=l.filter(n=>!s.has(n));if(!r.length){s.clear();r=l}aPick=r[Math.floor(Math.random()*r.length)];s.add(aPick);render()};
+ const teams=()=>{const q=l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),sz=Math.max(2,aSize||2),k=Math.max(1,Math.floor(q.length/sz)),g=Array.from({length:k},()=>[]);q.forEach((x,i)=>g[i%k].push(x));aTeams=g;render()};
+ const sizeI=el('input',{type:'number',min:2,value:aSize,ariaLabel:'Persones per grup',onchange:e=>{aSize=+e.target.value||3}});
+ m.append(timer,
+  el('div',{className:'row aulabar'},el('label',{},'Grup ',sel),G().length?null:el('small',{className:'mut',textContent:'Afegeix un grup a «Alumnes» per usar l’alumne a l’atzar i els grups.'})),
+  el('div',{className:'two'},
+   el('section',{className:'card'},el('h3',{textContent:'Alumne a l’atzar'}),el('div',{className:'out',textContent:aPick||'—'}),
+    el('div',{className:'row'},btn('Triar alumne',pick,'p'),btn('Reiniciar la rodona',()=>{delete aSeen[aGrp];aPick='';render()}),el('small',{className:'mut',textContent:l.length?seen+' de '+l.length+' ja han sortit':''}))),
+   el('section',{className:'card'},el('h3',{textContent:'Grups'}),
+    aTeams?el('div',{className:'teams'},...aTeams.map((g,i)=>el('div',{className:'team'},el('b',{textContent:'Grup '+(i+1)}),g.join(', ')))):el('div',{className:'out',textContent:'—'}),
+    el('div',{className:'row'},el('label',{},'Persones per grup ',sizeI),btn('Fer grups',teams,'p')))));
+ aPaint()};
 $('#q').oninput=()=>data&&render();
 cfg?start():setup();
 </script></body></html>
