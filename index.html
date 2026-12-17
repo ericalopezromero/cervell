@@ -86,6 +86,44 @@ nav{gap:0}nav button{padding:6px 14px}nav .ng{margin:8px 0 0 14px}
 .hero h1,.hero p{margin:4px 0;color:#fff}.vac{background:#e4e3d0;color:#1c1c33;border-radius:12px;padding:12px 20px;text-align:center}.vac b{display:block;font-size:2.4rem;line-height:1.1}
 .dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;align-items:start;max-width:1100px}.dos h2{margin-top:0}.dos .card{margin-bottom:12px}
 .fila{display:flex;align-items:center;gap:8px;border-left:3px solid #97968a;padding:4px 8px;margin-bottom:8px}.fila.p0{border-color:#b3261e}.fila .nom{background:none;text-align:left;flex:1}.fila .tic{border-radius:50%}
+/* Inici: compacte i amb jerarquia */
+@media(min-width:761px){
+header{gap:10px;padding:16px 12px}nav button{padding:4px 14px}nav .ng{margin-top:6px}
+.bar{padding-top:14px}main{padding-top:12px}
+.bar,main{max-width:1180px;margin-left:max(240px,calc(120px + 50% - 590px));margin-right:auto}
+}
+.hero{margin:0 0 18px;padding:18px 28px;max-width:none;background:linear-gradient(115deg,#2f2f4f 55%,#504f80)}
+.hero h1{font-size:2rem;letter-spacing:-.02em;margin:0}.hero p{color:#e4e3d0;margin:0}
+.vac{display:flex;align-items:center;gap:12px;padding:8px 20px}.vac b{font-size:2.6rem}
+.dos{max-width:none;gap:20px}
+@media(min-width:1000px){.dos{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.esq{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.esq>h2,.esq>.grid{grid-column:1/-1}.esq>h2{margin:0}.dos .esq .card{margin:0}
+.esq>.grid{grid-template-columns:1fr}.esq>.grid .card{border-left-width:6px!important;padding:18px 22px;gap:2px}
+.esq>.grid h3{font-size:1.3rem}
+.esq>.next{align-self:stretch;padding:16px 18px;border-top:4px solid var(--coral)}
+.esq>.next~.next{border-top-color:var(--sky)}
+.dos .fila .nom,.dos .fila .tic{border-color:transparent}.dos .fila{border-bottom:1px solid var(--line);margin:0}
+.dos .fila .nom:hover,.dos .fila .tic:hover{border-color:var(--blue)}
+/* Pomodoro centrat */
+main:has(.pomo)>h2,main:has(.pomo)>.row.top{display:none}
+.card.pomo{max-width:560px;margin:clamp(0px,4vh,40px) auto 0;padding:32px;gap:20px;border:0;border-radius:20px;background:#2f2f4f;color:#fff}
+.card.pomo .row{margin:0;gap:10px}
+.card.pomo .big{font-size:clamp(5rem,14vw,8rem)}
+.card.pomo .pbar{background:#ffffff26}.card.pomo .pbar i{background:var(--sel)}
+.card.pomo .row button{min-width:120px;padding:10px 20px}
+.card.pomo .row button:not(.p){background:#ffffff1f;color:#fff}
+.card.pomo .row button.p{background:var(--sel);border-color:var(--sel);color:#1c1c33}
+.card.pomo .row:nth-child(5){display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:340px;padding-top:18px;border-top:1px solid #ffffff33}
+.card.pomo label,.card.pomo small{color:#e4e3d0}
+.card.pomo input{display:block;width:100%;margin-top:4px;text-align:center;color:#121222}
+/* Sense cercador; avís flotant; Apuntar al menú */
+#q{display:none!important}
+.bar{padding:0!important;height:0;margin-top:0;margin-bottom:0}
+main{padding-top:24px!important}
+#msg{position:fixed;right:24px;bottom:24px;z-index:20;background:#2f2f4f;color:#fff;border-radius:999px;padding:8px 18px;font-weight:600;box-shadow:0 8px 24px #12122233;transition:opacity .3s}
+#msg:empty,#msg.fora{opacity:0;pointer-events:none}
+#apunta{flex:none;width:100%;padding:12px;font-size:1.05rem;background:var(--sel);border-color:var(--sel);color:#1c1c33}
 </style></head><body>
 <header><img src="img/logo-digitech.png" alt="Digitech"><nav id="nav"></nav></header>
 <div class="bar"><input id="q" type="search" placeholder="Cerca al teu segon cervell…" aria-label="Cerca"><span id="msg" role="status"></span></div>
@@ -396,7 +434,7 @@ function avisCorr(m){
 function vacances(){const t=today(),v=data.festius.filter(f=>f.fins>=t&&(/vacan|nadal|santa|estiu/i.test(f.t)||days(f.des)-days(f.fins)>=3)).sort((a,b)=>a.des.localeCompare(b.des))[0];
  if(!v)return null;const n=-days(v.des);return n>0?[n,(n===1?'dia':'dies')+' per a '+v.t]:['🌴',v.t+': gaudeix-les']}
 function inici(m){
- const v=vacances(),esq=el('div'),dre=el('div',{className:'card'},el('h2',{textContent:'Per fer'}));
+ const v=vacances(),esq=el('div',{className:'esq'}),dre=el('div',{className:'card'},el('h2',{textContent:'Per fer'}));
  m.append(el('div',{className:'hero'},el('div',{},el('small',{textContent:new Date().toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'})}),el('h1',{textContent:'Hola, Erica'}),el('p',{textContent:'Una cosa cada vegada.'})),
   v?el('div',{className:'vac'},el('b',{textContent:v[0]}),el('span',{textContent:v[1]})):null),el('div',{className:'dos'},esq,dre));
  now_(esq);avisCorr(esq);avisMail(esq);
@@ -450,9 +488,10 @@ async function preparar(tema,mod,grup,notes){
  alert('Prompt copiat. Enganxa’l a la IA i adjunta-hi el PDF. Després puja el .pptx a Material, a la fitxa «'+tema+'».')}
 function defaults(){for(const k of ['cal','corr','tasques','fitxes','arxius','paperera'])data[k]??=[];for(const k of ['coms','rubs'])data[k]??=[];data.mail??={h1:'10:00',h2:'17:00',fet:''};data.control??={};data.ra??={}}
 function trash(old){for(const k of ['prompts','curs','rec','alumnes','diari','horari','festius','cal','tasques','fitxes','coms','rubs'])for(const item of old[k]||[])if(!data[k].some(i=>i.id===item.id))data.paperera.unshift({k,item});data.paperera.length=Math.min(data.paperera.length,50)}
-document.body.append(el('button',{className:'p fs',textContent:'+ Apuntar',id:'apunta',style:'position:fixed;right:24px;bottom:24px',onclick:()=>data&&edit('tasques')}));
+$('#nav').before(el('button',{className:'p fs',textContent:'+ Apuntar',id:'apunta',onclick:()=>data&&edit('tasques')}));
 function importar(){const i=el('input',{type:'file',accept:'.json'});i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());await save(()=>j.horari.forEach(h=>{if(!data.horari.some(o=>o.id===h.id))data.horari.push(h)}))}catch(e){alert('Fitxer no vàlid.')}};i.click()}
 function importarPrompts(){const i=el('input',{type:'file',accept:'.json'});i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(!Array.isArray(j.prompts))throw 0;await save(()=>j.prompts.forEach(p=>{const o=data.prompts.find(x=>x.id===p.id);if(o)Object.assign(o,p);else data.prompts.push(p)}))}catch(e){alert('Fitxer no vàlid.')}};i.click()}
+{const a=$('#msg');let t;new MutationObserver(()=>{clearTimeout(t);a.classList.remove('fora');if(a.textContent.startsWith('Desat'))t=setTimeout(()=>a.classList.add('fora'),2000)}).observe(a,{childList:true,characterData:true,subtree:true})}
 $('#q').oninput=()=>data&&render();
 cfg?start():setup();
 </script></body></html>
