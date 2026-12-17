@@ -124,6 +124,22 @@ main{padding-top:24px!important}
 #msg{position:fixed;right:24px;bottom:24px;z-index:20;background:#2f2f4f;color:#fff;border-radius:999px;padding:8px 18px;font-weight:600;box-shadow:0 8px 24px #12122233;transition:opacity .3s}
 #msg:empty,#msg.fora{opacity:0;pointer-events:none}
 #apunta{flex:none;width:100%;padding:12px;font-size:1.05rem;background:var(--sel);border-color:var(--sel);color:#1c1c33}
+/* Icones, relleu i color amb sentit */
+nav button{display:flex;align-items:center;gap:10px}
+nav svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.card{box-shadow:0 1px 2px #1212220f,0 8px 24px #12122212;border-color:transparent}
+button:not(:disabled):hover{filter:brightness(.96)}
+button.p{box-shadow:0 3px 0 var(--blueD)}button.p:active{box-shadow:none;transform:translateY(3px)}
+.esq>.grid .card{background:#504f80;color:#fff}.esq>.grid .card :is(.mut,a,h3){color:#fff}
+.dos .fila .tic{width:22px;height:22px;flex:none;padding:0;border:2px solid #504f80;border-radius:5px;font-size:0;background:#fff}
+.dos .fila .tic:hover{font-size:.85rem;line-height:1}.dos .fila .tic:hover::after{content:"✓"}
+.dos .fila.p0{border-left-color:var(--coral)}
+/* Organització: taula i detall */
+.md{display:grid;gap:18px;align-items:start}
+@media(min-width:1100px){.md{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.md>.tw{position:sticky;top:16px}}
+.md>*{min-width:0}.md>.tw{padding:12px}
+.md>.tw tbody tr{cursor:pointer}.md>.tw tr.on{background:var(--sel)}
+.md>.tw button{border:0;background:none;padding:0;text-align:left;border-radius:4px}
 </style></head><body>
 <header><img src="img/logo-digitech.png" alt="Digitech"><nav id="nav"></nav></header>
 <div class="bar"><input id="q" type="search" placeholder="Cerca al teu segon cervell…" aria-label="Cerca"><span id="msg" role="status"></span></div>
@@ -131,7 +147,7 @@ main{padding-top:24px!important}
 <script>
 const $=s=>document.querySelector(s),KEY='cervell',MESOS=['Setembre','Octubre','Novembre','Desembre','Gener','Febrer','Març','Abril','Maig','Juny','Juliol'];
 const TABS={inici:'Inici',org:'Organització',corr:'Correccions',prompts:'Prompts',fitxes:'Material',rec:'Recursos',alumnes:'Alumnes',aula:'Aula',pomodoro:'Pomodoro',tasques:'Tasques',notes:'Notes',diari:'Diari',paperera:'Paperera',cal:'Dates',curs:'Temes',horari:'Horari',festius:'Festius',correu:'Correu',coms:'Comentaris',rubs:'Rúbriques'};
-const NAV=[[null,[['inici','🏠']]],['Planificar',[['org','🗓️'],['corr','✏️'],['tasques','✅']]],['Preparar',[['correu','✉️'],['prompts','💬'],['fitxes','📚'],['rec','🔗']]],['A classe',[['alumnes','👥'],['aula','🎓'],['pomodoro','⏱️']]],['Apunts',[['notes','📝']]]];
+const NAV=[[null,[['inici','🏠']]],['Planificar',[['org','🗓️'],['corr','✏️'],['tasques','✅']]],['Preparar',[['correu','✉️'],['prompts','💬'],['fitxes','📚'],['rec','🔗']]],['A classe',[['alumnes','👥'],['aula','🎓'],['pomodoro','⏱️']]]];
 let cfg,data,sha,tab='inici',busy=false;
 try{cfg=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 function el(t,p={},...c){const n=Object.assign(document.createElement(t),p);n.append(...c.filter(x=>x!=null&&x!==false));return n}
@@ -238,10 +254,12 @@ function section(m,title,k,list,add){
   m.append(el('div',{className:'row top'},el('h2',{textContent:title}),add&&btn('+ Afegir',()=>edit(k),'p')),list.length?grid(k,list):el('p',{className:'mut',textContent:'Encara no hi ha res.'}));
 }
 const go=k=>{tab=k;$('#q').value='';render()};
+const ICO={'Inici':'M3 11l9-8 9 8M5 10v10h14V10','Organització':'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4','Correccions':'M4 20l4-1L20 7l-3-3L5 16z','Tasques':'M4 4h16v16H4zM8 12l3 3 5-6','Correu':'M3 6h18v12H3zM3 7l9 7 9-7','Prompts':'M4 4h16v12H9l-5 4z','Material':'M4 4h6l2 3h8v13H4z','Recursos':'M10 14l4-4M9 7l2-2a4 4 0 016 6l-2 2M15 17l-2 2a4 4 0 01-6-6l2-2','Alumnes':'M9 11a3 3 0 100-6 3 3 0 000 6M3 20c0-7 12-7 12 0M17 6a3 3 0 010 5M18 15c2 1 3 2 3 5','Aula':'M3 4h18v12H3zM12 16v4M8 20h8','Pomodoro':'M12 21a8 8 0 100-16 8 8 0 000 16M12 9v4l3 2M9 2h6','Notes':'M6 3h9l4 4v14H6zM9 11h7M9 15h7','Paperera':'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14','Sortir':'M10 4H4v16h6M14 8l4 4-4 4M18 12H9'};
+function icones(){for(const b of $('#nav').querySelectorAll('button')){const d=ICO[b.textContent.trim()];if(d&&!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>')}}
 function buildNav(){const n=$('#nav');n.replaceChildren();
   for(const [g,items] of NAV){if(g)n.append(el('small',{className:'ng',textContent:g}));for(const [k,ic] of items)n.append(btn(TABS[k],()=>go(k),k===tab?'on':''))}
-  n.append(el('small',{className:'ng',textContent:'Més'}),btn('Paperera',()=>go('paperera'),'low'+(tab==='paperera'?' on':'')),
-    btn('Sortir',()=>{if(confirm('S’esborrarà la clau d’aquest ordinador.')){localStorage.removeItem(KEY);location.reload()}},'low'))}
+  n.append(el('small',{className:'ng',textContent:'Més'}),btn(TABS.notes,()=>go('notes'),tab==='notes'?'on':''),btn('Paperera',()=>go('paperera'),'low'+(tab==='paperera'?' on':'')),
+    btn('Sortir',()=>{if(confirm('S’esborrarà la clau d’aquest ordinador.')){localStorage.removeItem(KEY);location.reload()}},'low'));icones()}
 function render(){
   defaults();buildNav();
   const m=$('#main'),q=$('#q').value.toLowerCase().trim();m.replaceChildren();
@@ -336,14 +354,18 @@ function modCard(h,ses,mine){
  for(const n of ras){const k=h.grup+'|'+rc+'|'+n,v=data.control[k]||{};c.append(el('div',{className:'row ra'},el('b',{textContent:'RA'+n}),...['Examen','Pràctica','Activitats'].map(t=>el('label',{},el('input',{type:'checkbox',checked:!!v[t],onchange:e=>save(()=>(data.control[k]??={})[t]=e.target.checked)}),' '+t))))}
  c.append(btn('Editar RA',()=>form(h.t,[['r','RA separats per comes',(data.ra[rc]||[]).join(', '),'',null,true]],q=>save(()=>data.ra[rc]=q.r.match(/\d+/g)||[]))));
  return c}
+let modSel='';
 function planView(m,from,to){const t0=today(),a=t0>from?t0:from;
  if(t0>to)return m.append(el('p',{textContent:'Aquest trimestre ja ha acabat.'}));
  const mine=data.horari.filter(h=>(!h.des||h.des<=to)&&(!h.fins||h.fins>=from));
  const keys=[...new Map(mine.filter(h=>/^0\d{3}/.test(h.t)).map(h=>[h.t+'|'+h.grup,h])).values()].sort((x,y)=>x.t.localeCompare(y.t)||(x.grup||'').localeCompare(y.grup||''));
  if(!keys.length)return m.append(el('p',{textContent:'No hi ha cap mòdul a l’horari d’aquest trimestre. Importa’l a «Horari i festius».'}));
  const per=keys.map(h=>({h,ses:sessions(h,a,to)})),tm=per.reduce((s,p)=>s+p.ses.reduce((q,x)=>q+x.min,0),0),ns=per.reduce((s,p)=>s+p.ses.length,0);
- m.append(el('div',{className:'stats'},kpi(scan(a,to).nd,'dies de classe que queden aquest trimestre')));
- m.append(el('div',{className:'stack'},...per.map(p=>modCard(p.h,p.ses,mine))));
+ if(!per.some(p=>p.h.t+'|'+p.h.grup===modSel))modSel=per[0].h.t+'|'+per[0].h.grup;
+ const files=per.map(p=>{const k=p.h.t+'|'+p.h.grup,all=data.curs.filter(x=>matches(x,p.h)),rc=p.h.t.slice(0,4),ras=data.ra[rc]||[],fets=ras.reduce((q,n)=>q+Object.values(data.control[p.h.grup+'|'+rc+'|'+n]||{}).filter(Boolean).length,0);
+  return el('tr',{className:k===modSel?'on':'',onclick:()=>{modSel=k;render()}},el('td',{},el('button',{type:'button',textContent:p.h.t+' · '+p.h.grup,ariaPressed:String(k===modSel)})),el('td',{textContent:p.ses.length}),el('td',{textContent:all.filter(x=>x.fet).length+'/'+all.length}),el('td',{textContent:fets+'/'+ras.length*3}))}),sel=per.find(p=>p.h.t+'|'+p.h.grup===modSel);
+ m.append(el('p',{className:'mut',textContent:'Queden '+scan(a,to).nd+' dies de classe aquest trimestre.'}),
+  el('div',{className:'md'},el('div',{className:'card tw'},el('table',{className:'tbl'},el('thead',{},el('tr',{},...['Mòdul','Sessions','Temes','RA'].map(t=>el('th',{textContent:t})))),el('tbody',{},...files))),modCard(sel.h,sel.ses,mine)));
  const lost=data.curs.filter(x=>!keys.some(h=>matches(x,h)));
  if(lost.length)section(m,'Temes d’altres trimestres o sense mòdul','curs',lost,false)}
 function horariView(m,from,to){
