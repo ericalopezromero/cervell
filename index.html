@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&display=swap">
 <title>El meu segon cervell</title>
 <style>
 /* Paleta: beix #E4E3D0, blau #2673C0, corall #E17A70, lila #504F80 i grisos. Canvia-la aquí. */
@@ -192,45 +191,51 @@ button.p{box-shadow:0 3px 0 var(--blueD)}button.p:active{box-shadow:none;transfo
 .ntxt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;line-height:1.55}
 .note.fet{opacity:.65}.note.fet .ntxt{text-decoration:line-through}
 .nfoot{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.nfoot small{margin-right:auto;color:var(--mut)}
-/* ===== Estil Y2K (només aparença) ===== */
-:root{--bg:#dfe3e6;--ink:#161a12;--mut:#4a5046;--line:#aab2b9;--sel:#c6ee5c;--blue:#3d6b00;--blueD:#335900;--sky:#9fd32a;--coral:#ff7a1a;
---metal:linear-gradient(#fff,#dde1e5 48%,#b9c0c6 52%,#d5dade);--lime:linear-gradient(#f0ffc2,#c6ee5c 48%,#a5d62b 52%,#c2ea55);--fosc:linear-gradient(#555b61,#24282b 48%,#08090a 52%,#1d2023)}
-body{font-family:Verdana,Tahoma,sans-serif!important;font-size:14px;background:repeating-linear-gradient(#e9ecee 0 2px,#e0e4e7 2px 4px) fixed!important}
-h1,h2,h3,.stats b,.kpi b,.pomo .big,.atimer .big,.grp>summary{font-family:Michroma,Verdana,sans-serif!important;font-weight:400!important;letter-spacing:0!important}
-h2{font-size:1.05rem!important}
-header{background:linear-gradient(90deg,#c3c9ce,#fff 35%,#dde1e5 70%,#b9c0c6)!important;border-right:2px solid #737c84;border-radius:0 46px 46px 0;box-shadow:inset -8px 0 14px #ffffffb0,5px 0 16px #0003}
-header img{filter:brightness(0)!important}
-nav{background:#101214;border:3px solid #8b949b;border-radius:22px;padding:8px 6px;box-shadow:inset 0 3px 10px #000}
-nav button:not(.on){background:none;box-shadow:none!important}nav button{border-radius:20px!important;color:#fff!important;border:0!important}
-nav button:hover{background:#ffffff24!important}
-nav button.on{background:var(--lime)!important;color:#111!important;box-shadow:0 0 10px #b6ee3aaa}
-nav .ng{color:#b6e34a!important;border-bottom:1px dotted #ffffff55;margin-right:8px}
-button,.top>a{background:var(--metal);border:1px solid #737c84!important;border-radius:20px!important;box-shadow:inset 0 1px 0 #fff,0 1px 3px #0003}
-button.p,#apunta{background:var(--lime)!important;color:#142000!important;border-color:#5e8a0a!important;box-shadow:inset 0 1px 0 #fff,0 3px 0 #5e8a0a!important}
-input,textarea,select{border:1px solid #8b949b!important;border-radius:6px!important;box-shadow:inset 0 2px 4px #0002}
-.card,.stats button,dialog,.md>.tw,.note{border:2px solid #8b949b!important;border-radius:8px 26px 8px 8px!important;box-shadow:inset 0 0 0 3px #fff,0 5px 12px #0002!important}
-.card>h3:first-child{margin:-20px -20px 4px;padding:11px 20px;background:var(--metal);border-bottom:1px solid #8b949b;border-radius:6px 24px 0 0;font-size:.9rem}
-.stats button{background:linear-gradient(#f3fbdc,#cfe3a8)!important;color:var(--ink)}
-.hero{background:radial-gradient(ellipse at 85% 0,#8fc31f88,transparent 55%),#050505!important;border:4px solid #aeb6bd;border-radius:12px 56px 12px 12px!important;box-shadow:0 6px 16px #0004}
-.hero h1{text-shadow:0 0 14px #b6ee3a}
-.vac{background:var(--lime)!important;border-radius:30px!important}
-.esq>h2,.dos h2,main>h2,.row.top>h2{background:var(--metal);border:1px solid #8b949b;border-radius:6px 22px 0 0;padding:8px 22px 8px 14px;border-bottom:3px solid #8fc31f}
-.row.top>h2{margin-right:auto!important}
-.esq>.grid .card{background:linear-gradient(135deg,#1d2023,#000)!important}
-.esq>.next{border-top:6px solid #8fc31f!important}.esq>.next~.next{border-top-color:#ff7a1a!important}
-.dos .fila{background:#fff;border-bottom:1px solid #c3cad0}.dos .fila:nth-of-type(odd){background:#eef6da}
-.dos .fila .tic,.crow .tic,.tic3{border-color:#5e8a0a!important;border-radius:5px!important}
-.tic3.fet{background:#5e8a0a!important}.tic3.prog{background:#ffd23f!important}
-.cg{padding:0!important}.cg .ch,.tbl th{background:var(--fosc)!important;color:#fff!important}
-.tbl tr:nth-child(even) td{background:#eef2f4}.md>.tw tr.on td{background:var(--sel)}
-.card.pomo,.atimer{background:radial-gradient(circle at 50% 0,#3b4a1a,#050505 70%)!important;border:6px solid #aeb6bd!important;border-radius:20px 70px 20px 20px!important;color:#fff}
-.pomo .big,.atimer .big{color:#c6ee5c;text-shadow:0 0 18px #9fd32a}
-.atimer .big.end{color:#ff7a1a}
-.pbar{border:1px solid #737c84}.pbar i{background:repeating-linear-gradient(90deg,#b6e34a 0 10px,transparent 10px 13px)!important}
-.sg{background:var(--fosc)!important;border-radius:22px!important}.sg button:not(.on){background:none;color:#fff;border-color:transparent!important;box-shadow:none}.sg button.on{background:var(--lime)!important;color:#111}
-.n0{background:#fff6b8!important}.n1{background:#cdeaff!important}.n2{background:#ffd9c2!important}.n3{background:#e2f6b0!important}
-#msg{background:var(--fosc)!important;color:#c6ee5c!important}
-@media(max-width:760px){header{border-radius:0 0 32px 32px}}
+/* ===== Estil escriptori 2000 (només aparença) ===== */
+:root{--bg:#008080;--card:#fff;--ink:#000;--mut:#333;--line:#808080;--side:#008080;--sel:#ffe94a;--blue:#000080;--blueD:#000080;--sky:#35d0f0;--coral:#ff7a00;
+--bisell:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;--titol:linear-gradient(90deg,#000080,#1084d0)}
+body{background:#008080!important;font-family:Tahoma,Verdana,sans-serif!important}
+/* menú = icones d'escriptori */
+header{background:#008080!important}
+header img{filter:brightness(0) invert(1)!important}
+nav{display:grid!important;grid-template-columns:1fr 1fr;gap:4px!important;align-content:start}
+nav .ng{grid-column:1/-1;margin:8px 0 0!important;color:#fff!important;font-size:.8rem;border-bottom:1px solid #fff}
+nav button{flex-direction:column;justify-content:center;text-align:center!important;gap:3px!important;padding:5px 2px!important;background:none!important;border:1px dotted transparent!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;font-size:.76rem!important;line-height:1.2}
+nav svg{width:30px!important;height:30px!important;padding:5px;background:#ffe94a;color:#000;border:2px solid #000;border-radius:7px;opacity:1!important}
+nav button:nth-of-type(4n+2) svg{background:#35d0f0}nav button:nth-of-type(4n+3) svg{background:#b6f02e}nav button:nth-of-type(4n) svg{background:#ff9a2e}
+nav button.on,nav button:hover{background:#000080!important;border-color:#fff!important}
+/* la pàgina és una finestra */
+main{background:#c0c0c0;box-shadow:var(--bisell);padding:6px 16px 24px!important;margin-top:14px!important;margin-bottom:60px!important}
+main::before{content:"El meu segon cervell";display:block;margin:0 -12px 14px;padding:5px 10px;background:var(--titol);color:#fff;font-weight:700}
+button,.top>a,#apunta{background:#c0c0c0!important;color:#000!important;border:0!important;border-radius:0!important;box-shadow:var(--bisell)!important}
+button:active{box-shadow:inset 1px 1px #000,inset -1px -1px #fff!important}
+button.p,#apunta{background:#ffe94a!important}
+input,textarea,select{background:#fff!important;color:#000!important;border:2px inset #dfdfdf!important;border-radius:0!important}
+.card,.stats button,.note,.md>.tw,dialog{background:#fff;color:#000;border:3px solid #c0c0c0!important;border-radius:0!important;box-shadow:var(--bisell),3px 3px 0 #0004!important}
+.card>h3:first-child{margin:-20px -20px 4px;padding:6px 10px;background:var(--titol);color:#fff;font-size:.95rem}
+/* franges de color tipus Nick */
+h2,.grp>summary{background:#b6f02e;color:#000;border:2px solid #000;border-radius:14px 14px 0 0;padding:5px 14px;font-size:1.1rem!important}
+.dos>:nth-child(2) h2,main .grp:nth-of-type(even)>summary{background:#35d0f0}
+.hero{background:#ff7a00!important;color:#000!important;border:4px solid #000;border-radius:28px!important}
+.hero h1,.hero p{color:#000!important}.hero h1{font-family:"Arial Black",Arial,sans-serif}
+.vac{background:#fff!important;border:3px solid #000;color:#000}
+.esq>.grid .card{background:#fff!important;color:#000!important;border-left-width:8px!important}
+.esq>.grid .card :is(.mut,a,h3){color:#000!important}
+.esq>.grid .card>h3:first-child{color:#fff!important}
+.card.pomo,.atimer{background:#fff!important;color:#000!important;border-radius:0!important}
+.card.pomo label,.card.pomo small,.atimer label{color:#000!important}
+.card.pomo .big,.atimer .big{color:#000080}.atimer .big.end{color:#c00}
+.card.pomo .pbar,.atimer .pbar,.pbar{background:#fff!important;border:2px inset #dfdfdf;border-radius:0;height:16px}
+.pbar i{background:repeating-linear-gradient(90deg,#000080 0 10px,#fff 10px 12px)!important}
+.cg{padding:0!important}.cg .ch,.tbl th{background:var(--titol)!important;color:#fff!important}
+.tbl td{color:#000}.md>.tw tr.on{background:#ffe94a}
+.dos .fila{background:#fff;color:#000;padding:6px 8px}
+.tic3.fet{background:#000080!important;color:#fff!important}.tic3.prog{background:#ffe94a!important}
+.sg{background:none!important;padding:0}.sg button.on{background:#ffe94a!important}
+.n0{background:#fff7a8!important}.n1{background:#c4f1ff!important}.n2{background:#ffd8b0!important}.n3{background:#e2fbb0!important}
+.mut,.nfoot small,h4{color:#333}
+#msg{background:#ffffe1!important;color:#000!important;border:1px solid #000;border-radius:0}
+@media(max-width:760px){nav{grid-template-columns:repeat(4,1fr)}}
 #plega{position:fixed;top:10px;left:196px;z-index:30;width:36px;height:36px;padding:0;font-size:1rem;transition:left .2s}
 html.sense header{display:none!important}
 html.sense #plega{left:10px}
