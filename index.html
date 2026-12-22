@@ -283,6 +283,9 @@ html.sense #plega{left:10px!important}
 :root:not(:fullscreen) .atimer .row{gap:4px}
 :root:not(:fullscreen) .atimer button{font-size:.74rem!important;padding:3px 8px!important;min-width:0!important}
 :root:not(:fullscreen) .atimer input[type=number]{width:4em;padding:2px 6px}
+.absents{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px;max-height:50vh;overflow:auto;margin-bottom:14px}
+dialog .absents label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400}
+dialog .absents input{display:inline-block;width:18px;height:18px;margin:0;flex:none}
 </style></head><body>
 <button id="plega" type="button">☰</button>
 <script>
@@ -746,7 +749,17 @@ X.aula=m=>{
  const sel=el('select',{ariaLabel:'Grup',onchange:e=>{aGrp=e.target.value;aPick='';aTeams=null;render()}},...G().map(g=>el('option',{textContent:g})));sel.value=aGrp;
  const l=aNames(),seen=aSeen[aGrp]?.size||0;
  const pick=()=>{if(!l.length){aPick='Sense noms';return render()}const s=aSeen[aGrp]??=new Set();let r=l.filter(n=>!s.has(n));if(!r.length){s.clear();r=l}aPick=r[Math.floor(Math.random()*r.length)];s.add(aPick);render()};
- const teams=()=>{const q=l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),sz=Math.max(2,aSize||2),k=Math.max(1,Math.floor(q.length/sz)),g=Array.from({length:k},()=>[]);q.forEach((x,i)=>g[i%k].push(x));aTeams=g;render()};
+ const teams=ll=>{if(!ll.length){aTeams=null;return render()}const q=ll.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),sz=Math.max(2,aSize||2),k=Math.max(1,Math.floor(q.length/sz)),g=Array.from({length:k},()=>[]);q.forEach((x,i)=>g[i%k].push(x));aTeams=g;render()};
+ const demana=()=>{if(!l.length)return teams(l);
+  const d=$('#dlg'),fora=aFora[aGrp]??=new Set();
+  const caixes=l.map(n=>el('input',{type:'checkbox',value:n,checked:fora.has(n)}));
+  const f=el('form',{onsubmit:e=>{e.preventDefault();fora.clear();caixes.forEach(c=>c.checked&&fora.add(c.value));d.close();teams(l.filter(n=>!fora.has(n)))}},
+    el('h2',{textContent:'Hi ha algú que no hi sigui?'}),
+    el('p',{textContent:'Marca qui falta avui. Si hi són tots, no marquis res.'}),
+    el('div',{className:'absents'},...caixes.map(c=>el('label',{},c,' '+c.value))),
+    el('div',{className:'row'},el('button',{className:'p',textContent:'Fer grups'}),btn('Cancel·lar',()=>d.close())));
+  d.replaceChildren(f);d.showModal();
+ };
  const sizeI=el('input',{type:'number',min:2,value:aSize,ariaLabel:'Persones per grup',onchange:e=>{aSize=+e.target.value||3}});
  m.append(timer,
   el('div',{className:'row aulabar'},el('label',{},'Grup ',sel),G().length?null:el('small',{className:'mut',textContent:'Afegeix un grup a «Alumnes» per usar l’alumne a l’atzar i els grups.'})),
@@ -755,8 +768,9 @@ X.aula=m=>{
     el('div',{className:'row'},btn('Triar alumne',pick,'p'),btn('Reiniciar la rodona',()=>{delete aSeen[aGrp];aPick='';render()}),el('small',{className:'mut',textContent:l.length?seen+' de '+l.length+' ja han sortit':''}))),
    el('section',{className:'card'},el('h3',{textContent:'Grups'}),
     aTeams?el('div',{className:'teams'},...aTeams.map((g,i)=>el('div',{className:'team'},el('b',{textContent:'Grup '+(i+1)}),g.join(', ')))):el('div',{className:'out',textContent:'—'}),
-    el('div',{className:'row'},el('label',{},'Persones per grup ',sizeI),btn('Fer grups',teams,'p')))));
+    el('div',{className:'row'},el('label',{},'Persones per grup ',sizeI),btn('Fer grups',demana,'p')))));
  aPaint()};
+const aFora={};
 $('#q').oninput=()=>data&&render();
 cfg?start():setup();
 </script></body></html>
