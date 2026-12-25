@@ -19,7 +19,6 @@ nav button.on{background:var(--sand);color:var(--ink);font-weight:600}
 nav .ng{color:#ffffff99;font-size:.75rem;font-weight:600;margin:12px 0 2px 12px}
 nav svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #apunta{flex:none;width:100%;padding:10px;background:var(--sand);border-color:var(--sand);color:var(--ink)}
-#cercaB{flex:none;display:flex;justify-content:space-between;background:#ffffff14;border:0;color:#ffffffd9;font-weight:500}
 kbd{font:600 .72rem/1.6 inherit;border:1px solid currentColor;border-radius:5px;padding:0 6px;opacity:.7}
 #pomoMini{align-self:flex-start;margin-left:12px;background:#ffffff26;color:#fff;border:0}
 main{margin-left:max(240px,calc(120px + 50% - 590px));margin-right:auto;max-width:1180px;padding:24px 32px 96px}
@@ -55,14 +54,6 @@ dialog input,dialog textarea,dialog select{display:block;width:100%;margin-top:4
 #msg:empty,#msg.fora{opacity:0;pointer-events:none}
 #toast{left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:16px;align-items:center;padding:10px 12px 10px 18px;max-width:92vw}
 #toast[hidden]{display:none}#toast button{background:var(--sand);border:0;color:var(--ink);flex:none}
-/* Cercador Ctrl+K */
-#cerca{padding:0;margin-top:12vh;overflow:hidden}
-#cerca input{margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 20px;font-size:1.1rem;outline:0}
-#cerca ul{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
-#cerca li button{width:100%;display:flex;justify-content:space-between;gap:16px;border:0;text-align:left;font-weight:500}
-#cerca li button.on{background:var(--sand)}#cerca li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#cerca li small{color:var(--mut);flex:none}
-#cerca .mut{padding:8px 12px;margin:0}
 /* Estats buits */
 .buit{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:28px 20px;border:1px dashed #C9C9D1;border-radius:var(--r);color:var(--mut);margin-bottom:16px}
 .buit svg{width:32px;height:32px;fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -103,6 +94,21 @@ dialog input,dialog textarea,dialog select{display:block;width:100%;margin-top:4
 .hores,.dia{position:relative}.dia{border-left:1px solid var(--line);background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 64px)}
 .hores span{position:absolute;right:8px;transform:translateY(-50%);font-size:.75rem;color:var(--mut)}
 .bloch{position:absolute;overflow:hidden;text-align:left;border:0;border-left:4px solid var(--c);border-radius:6px;background:#F1F1F4;background:color-mix(in srgb,var(--c) 14%,#fff);padding:3px 6px;font-size:.78rem;line-height:1.35;font-weight:400}
+.bloch{display:flex;flex-direction:column;justify-content:flex-start;overflow-wrap:anywhere;hyphens:auto}
+.bloch>*{flex:none;line-height:1.2}
+.pm{display:flex;flex-direction:column;gap:8px;border-top:4px solid hsl(var(--h) 55% 50%)}
+.pm-top,.pm-foot{display:flex;align-items:center;gap:6px}.pm-top{justify-content:space-between}
+.pm-cat{background:hsl(var(--h) 60% 93%);color:hsl(var(--h) 55% 28%);border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:600}
+.pm h3,.pm p{margin:0;overflow-wrap:anywhere}
+.pm p{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:.85rem;color:var(--mut);white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.pm-foot{margin-top:auto}.pm-foot .p{margin-right:auto}
+.tk-wrap{max-width:760px}.tk-add{display:flex;gap:8px;margin-bottom:16px}.tk-add input{flex:1;min-width:0;padding:12px 16px}
+.tk-g{margin:0 0 14px;padding:12px 16px;list-style:none}.tk-g h3{margin:0 0 4px}.tk-g.red h3{color:#B3261E}.tk-g.blue h3{color:var(--blueD)}.tk-g ul{list-style:none;margin:0;padding:0}
+.tk{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.tk-t{flex:1;min-width:0;overflow-wrap:anywhere}.tk-t small{display:block;color:var(--mut)}.tk-t small.late{color:#B3261E}
+.tk .tk-ck{flex:none;width:24px;height:24px;padding:0;border-radius:50%;border:2px solid var(--mut);line-height:1}
+.tk.p0 .tk-ck{border-color:#B3261E}.tk.p2 .tk-ck{border-color:var(--line)}
+.tk.fet .tk-ck{background:var(--blue);border-color:var(--blue);color:#fff}.tk.fet span{text-decoration:line-through;color:var(--mut)}
 .bloch b{display:block;font-weight:600}
 /* Taules */
 .kpi b{font-size:1.6rem;display:block;line-height:1.2;font-weight:600}
@@ -503,6 +509,8 @@ function detall(h){const d=$('#dlg'),c=slot(h,true);
  c.style.boxShadow='none';c.style.padding='0 0 0 12px';
  c.addEventListener('click',e=>{if(e.target.closest('button,a'))d.close()},true);
  d.replaceChildren(c,el('div',{className:'row',style:'margin-top:16px;justify-content:flex-end'},btn('Tancar',()=>d.close())));d.showModal()}
+// Redueix la lletra fins que el text cap dins del quadrat
+const ajusta=new ResizeObserver(es=>es.forEach(({target:b})=>{let s=12.5;b.style.fontSize=s+'px';while(s>7.5&&(b.scrollHeight>b.clientHeight||b.scrollWidth>b.clientWidth))b.style.fontSize=(s-=.5)+'px'}));
 function setmana(mine){const PX=64/60,ini=Math.floor(Math.min(...mine.map(h=>mn(h.ini)))/60)*60,fi=Math.ceil(Math.max(...mine.map(h=>mn(h.fi)))/60)*60,alt=(fi-ini)*PX+'px';
  const g=el('div',{className:'setmana'},el('span'),...DIES.map(d=>el('b',{textContent:d}))),hores=el('div',{className:'hores',style:'height:'+alt});
  for(let t=ini;t<=fi;t+=60)hores.append(el('span',{textContent:t/60+':00',style:'top:'+(t-ini)*PX+'px'}));
@@ -513,8 +521,8 @@ function setmana(mine){const PX=64/60,ini=Math.floor(Math.min(...mine.map(h=>mn(
   const pinta=()=>{for(const [h,i] of grup){const c=COL[code(h.t)]||(h.t==='Tutoria'?COL[GRUP[(h.grup||'').toUpperCase()]]:null)||'#97968A',dates=h.des||h.fins?(h.des?fd(h.des):'')+' → '+(h.fins?fd(h.fins):''):'';
     const b=el('button',{type:'button',className:'bloch',title:[h.ini+'–'+h.fi,h.t,h.grup,h.aula,dates].filter(Boolean).join(' · '),onclick:()=>detall(h),
      style:`--c:${c};top:${(mn(h.ini)-ini)*PX}px;height:${(mn(h.fi)-mn(h.ini))*PX-2}px;left:calc(${100*i/cols.length}% + 2px);width:calc(${100/cols.length}% - 4px)`},
-     el('b',{textContent:h.t}),[h.grup,h.aula].filter(Boolean).join(' · '),el('div',{textContent:h.ini+'–'+h.fi}),dates?el('div',{textContent:dates}):null);
-    col.append(b)}grup=[];cols=[]};
+     el('b',{textContent:h.t}),el('div',{textContent:[h.grup,h.aula].filter(Boolean).join(' · ')}),el('div',{textContent:h.ini+'–'+h.fi}),dates?el('div',{textContent:dates}):null);
+    col.append(b);ajusta.observe(b)}grup=[];cols=[]};
   for(const h of l){if(mn(h.ini)>=fiG)pinta();let i=cols.findIndex(f=>f<=mn(h.ini));if(i<0)i=cols.length;cols[i]=mn(h.fi);grup.push([h,i]);fiG=Math.max(fiG,mn(h.fi))}
   pinta();g.append(col)}
  return el('div',{className:'card tw'},g)}
@@ -534,7 +542,11 @@ const X={
   const all=data.prompts.filter(p=>kindOf(p)===pk),cats=[...new Set(all.map(p=>p.cat).filter(Boolean))];
   if(cats.length)m.append(el('div',{className:'row top'},...['',...cats].map(k=>btn(k||'Tots',()=>{cat=k;render()},k===cat?'p':''))));
   const l=all.filter(p=>!cat||p.cat===cat).sort((a,b)=>(u[b.id]||0)-(u[a.id]||0));
-  m.append(l.length?grid('prompts',l):buit('Prompts','Encara no hi ha res aquí. També pots moure-hi un element des d’«Editar» → Tipus.','+ Afegir',()=>edit('prompts',{kind:mail?'Resposta de correu':'Prompt'})));
+  const pc=p=>{const k=p.cat||'General',hue=[...k].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360;
+   const copia=btn('Copiar',()=>{uses(p.id);use(p,copia)},'p'),fav=tb(p.fav?'★':'☆',()=>save(()=>p.fav=!p.fav),'Favorit');fav.classList.add('pm-fav');
+   return el('article',{className:'card pm',style:'--h:'+hue},el('div',{className:'pm-top'},el('span',{className:'pm-cat',textContent:k}),fav),el('h3',{textContent:p.t}),el('p',{textContent:p.x}),
+    el('div',{className:'pm-foot'},copia,tb('Editar',()=>edit('prompts',p),'Editar'),tb('Esborrar',()=>confirma('Esborrar «'+p.t+'»?',()=>save(()=>data.prompts=data.prompts.filter(i=>i.id!==p.id))),'Esborrar')))};
+  m.append(l.length?el('div',{className:'grid'},...l.map(pc)):buit('Prompts','Encara no hi ha res aquí. També pots moure-hi un element des d’«Editar» → Tipus.','+ Afegir',()=>edit('prompts',{kind:mail?'Resposta de correu':'Prompt'})));
   m.append(el('div',{className:'row'},btn('Importar prompts (.json)',importarPrompts)))},
  rec:m=>{section(m,'Recursos','rec',data.rec,true);if(data.rec.some(r=>!r.x))m.append(el('p',{className:'mut',textContent:'Consell: amb «Editar» pots afegir un breu «De què va» a cada recurs.'}))},
  diari:m=>{head(m,'Diari de classe',btn('+ Afegir',()=>edit('diari'),'p'));m.append(el('p',{className:'mut',textContent:'Secció opcional.'}));
@@ -636,7 +648,19 @@ const slotMail=()=>{const t=hm(new Date()),d=data.mail;return [d.h2,d.h1].find(h
 function avisMail(m){const h=slotMail();if(!h)return;
  m.append(el('div',{className:'card next'},el('h3',{textContent:'Moment de correu'}),el('div',{textContent:'Respon, apunta-ho com a tasca o arxiva-ho. Després, tanca el correu.'}),el('div',{className:'row'},btn('Obrir respostes',()=>go('correu'),'p'),btn('Fet ✓',()=>save(()=>data.mail.fet=today()+' '+h)))))}
 const clip=async(t,b)=>{try{await navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='Copiat ✓';setTimeout(()=>b.textContent=o,1500)}catch(e){avis('No s’ha pogut copiar.')}};
-X.tasques=m=>section(m,'Tasques','tasques',data.tasques.filter(x=>x.tipus==='Tasca').sort((a,b)=>!!a.fet-!!b.fet||urg(a)-urg(b)||rank(a)-rank(b)),true);
+X.tasques=m=>{
+ const all=data.tasques.filter(x=>x.tipus==='Tasca'),act=all.filter(x=>!x.fet).sort((a,b)=>rank(a)-rank(b)||String(a.lim||'9').localeCompare(String(b.lim||'9'))),fets=all.filter(x=>x.fet);
+ const inp=el('input',{type:'text',ariaLabel:'Nova tasca',placeholder:'Què has de fer?'});
+ const add=()=>{const v=inp.value.trim();if(!v)return inp.focus();save(()=>data.tasques.push({id:uid(),t:v,tipus:'Tasca',prio:'Normal'}))};
+ inp.onkeydown=e=>{if(e.key==='Enter')add()};
+ const row=x=>{const d=x.lim?days(x.lim):null,pr=PRIOS[rank(x)],ck=btn(x.fet?'✓':'',()=>save(()=>x.fet=!x.fet),'tk-ck');ck.ariaLabel=(x.fet?'Desmarcar: ':'Marcar com a feta: ')+x.t;
+  return el('li',{className:'tk p'+rank(x)+(x.fet?' fet':'')},ck,el('div',{className:'tk-t'},el('span',{textContent:x.t}),x.lim?el('small',{className:d>0&&!x.fet?'late':'',textContent:(d===0?'Avui':d===-1?'Demà':fd(x.lim))}):''),
+   x.fet?'':tb(pr,()=>save(()=>x.prio=PRIOS[(rank(x)+1)%3]),'Canviar la prioritat'),tb('✎',()=>edit('tasques',x),'Editar'),tb('×',()=>confirma('Esborrar «'+x.t+'»?',()=>save(()=>data.tasques=data.tasques.filter(i=>i.id!==x.id))),'Esborrar'))};
+ const group=(t,l,c)=>l.length?el('section',{className:'card tk-g '+c},el('h3',{textContent:t+' ('+l.length+')'}),el('ul',{},...l.map(row))):'';
+ const late=act.filter(x=>x.lim&&days(x.lim)>0),now=act.filter(x=>x.lim&&days(x.lim)===0),rest=act.filter(x=>!x.lim||days(x.lim)<0);
+ head(m,'Tasques',btn('+ Amb data',()=>edit('tasques')));
+ m.append(el('div',{className:'tk-wrap'},el('div',{className:'tk-add'},inp,btn('Afegir',add,'p')),group('Endarrerides',late,'red'),group('Avui',now,'blue'),group('Per fer',rest,''),act.length?'':el('p',{className:'mut',textContent:'No tens cap tasca pendent.'}),
+  fets.length?el('details',{className:'grp',open:opn.has('tfetes'),ontoggle:e=>{e.target.open?opn.add('tfetes'):opn.delete('tfetes')}},el('summary',{textContent:'Fetes ('+fets.length+')'}),el('ul',{className:'card tk-g'},...fets.map(row))):''))};
 const noteCard=x=>{const k=[...String(x.id)].reduce((a,c)=>a+c.charCodeAt(0),0)%4;
  return el('article',{className:'note n'+k+(x.fet?' fet':'')},el('div',{className:'ntxt',textContent:x.t}),
   el('div',{className:'nfoot'},el('small',{textContent:x.tipus}),
@@ -673,23 +697,9 @@ X.correu=m=>{
     cats.length>1?el('div',{className:'chips'},...['',...cats].map(k=>btn(k||'Totes',()=>{mcat=k;render()},k===mcat?'p':''))):null,
     ...(l.length?l.map(row):[buit('Correu','Desa les respostes que escrius sovint i copia-les amb un clic.','+ Afegir',()=>edit('prompts',{kind:'Resposta de correu'}))]))))};
 function formCom(x={}){form('Comentari',[['t','Comentari',x.t,'area'],['mod','Mòdul (opcional)',x.mod,'',null,true]],v=>save(()=>{if(x.id)Object.assign(data.coms.find(c=>c.id===x.id),v);else data.coms.push({id:uid(),...v})}))}
-function formRub(x={}){form('Rúbrica',[['t','Nom de la pràctica',x.t],['c','Un criteri per línia, amb els punts: Estructura = 4',x.c,'area']],v=>save(()=>{if(x.id)Object.assign(data.rubs.find(r=>r.id===x.id),v);else data.rubs.push({id:uid(),...v})}))}
 const del=(k,x)=>btn('Esborrar',()=>confirma('Esborrar «'+x.t+'»?',()=>save(()=>data[k]=data[k].filter(i=>i.id!==x.id))));
-function rubCard(r){
- const crit=r.c.split('\n').map(l=>{const [t,p]=l.split('=');return {t:t.trim(),p:num(p)||1}}).filter(c=>c.t);
- const out=el('div',{className:'pre open'}),sels=crit.map(c=>el('select',{onchange:calc},...[['','Tria…'],['1','Bé'],['0.5','A mitges'],['0','Malament']].map(([value,textContent])=>el('option',{value,textContent}))));
- let text='';
- function calc(){if(sels.some(s=>!s.value)){text='';out.textContent='';return}
-  const max=crit.reduce((a,c)=>a+c.p,0),nota=Math.round(crit.reduce((a,c,i)=>a+c.p*sels[i].value,0)/max*100)/10;
-  const g=v=>crit.filter((c,i)=>sels[i].value===v).map(c=>c.t.toLowerCase()).join(', ');
-  text=[['Molt bé','1'],['Es pot millorar','0.5'],['Cal repassar','0']].filter(([,v])=>g(v)).map(([n,v])=>n+': '+g(v)+'.').join(' ');
-  out.textContent='Nota: '+String(nota).replace('.',',')+' / 10\n'+text;text=out.textContent}
- const b=btn('Copiar',()=>text?clip(text,b):avis('Tria primer tots els criteris.'),'p');
- return el('article',{className:'card'},el('h3',{textContent:r.t}),...crit.map((c,i)=>el('label',{},c.t+' ('+c.p+' p) ',sels[i])),out,
-  el('div',{className:'row'},b,btn('Següent alumne',()=>{sels.forEach(s=>s.value='');calc()}),btn('Editar',()=>formRub(r)),del('rubs',r)))}
 const corrBase=X.corr;
 X.corr=m=>{corrBase(m);
- m.append(el('div',{className:'row top'},el('h2',{textContent:'Rúbriques'}),btn('+ Afegir',()=>formRub(),'p')),data.rubs.length?el('div',{className:'grid'},...data.rubs.map(rubCard)):buit('Correccions','Crea una rúbrica i tindràs la nota i el comentari en quatre clics.','+ Afegir rúbrica',()=>formRub()));
  const marks=data.coms.map(c=>el('input',{type:'checkbox'}));
  const b=btn('Copiar els marcats',()=>{const t=data.coms.filter((c,i)=>marks[i].checked).map(c=>c.t).join(' ');t?clip(t,b):avis('Marca algun comentari.')},'p');
  m.append(el('div',{className:'row top'},el('h2',{textContent:'Banc de comentaris'}),btn('+ Afegir',()=>formCom(),'p')),
@@ -767,35 +777,5 @@ X.aula=m=>{
 const aFora={};let aMes=false,rodaT;
 function roda(sel,noms,final){const o=$(sel);clearInterval(rodaT);if(!o||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let n=0;
  rodaT=setInterval(()=>{if(++n>11){clearInterval(rodaT);o.textContent=final;o.classList.add('surt')}else o.textContent=noms[Math.floor(Math.random()*noms.length)]},75)}
-const pla_=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function indexCerca(){const out=[],add=(t,tipus,extra,fes)=>out.push({t,tipus,q:pla_(t+' '+tipus+' '+extra),fes});
- for(const k of ['inici','org','corr','tasques','correu','prompts','fitxes','rec','alumnes','aula','pomodoro','notes','paperera'])add(TABS[k],'Secció','',()=>go(k));
- add('Horari i festius','Secció','calendari setmana',()=>{osub='horari';go('org')});
- add('Rúbriques i comentaris','Secció','corregir',()=>go('corr'));
- for(const r of data.rec)add(r.t,'Recurs ↗',[r.x,r.tipus,r.url].join(' '),()=>/^https?:\/\//i.test(r.url)?window.open(r.url,'_blank','noopener'):go('rec'));
- for(const p of data.prompts)add(p.t,'Copiar prompt',[p.cat,p.x].join(' '),async()=>{uses(p.id);const holes=/\{[^{}\n]+\}/.test(p.x);await use(p,el('button'));if(!holes&&!$('#conf').open)toast('Copiat: «'+p.t+'»')});
- for(const x of data.tasques)add(x.t,x.tipus,'',()=>x.tipus==='Tasca'?edit('tasques',x):go('notes'));
- for(const x of data.corr)add(x.t,'Correcció',x.mod,()=>go('corr'));
- for(const x of data.cal)add(x.t,'Data '+fd(x.des),[x.grup,x.tipus].join(' '),()=>go('corr'));
- for(const x of data.fitxes)add(x.t,'Material',[x.mod,x.notes].join(' '),()=>go('fitxes'));
- for(const x of data.alumnes)add(x.t,'Grup',x.x,()=>go('alumnes'));
- for(const x of data.horari)add(x.t+' · '+(x.grup||''),'Classe '+x.dia+' '+x.ini,x.aula,()=>detall(x));
- for(const x of data.rubs)add(x.t,'Rúbrica',x.c,()=>go('corr'));
- for(const x of data.coms)add(x.t,'Comentari',x.mod,()=>go('corr'));
- for(const x of data.curs)add(x.t,'Tema',x.assig,()=>go('curs'));
- for(const x of data.diari)add(x.t,'Diari',[x.mod,x.grup].join(' '),()=>go('diari'));
- return out}
-function obreCerca(){const d=$('#cerca');if(!data||d.open||$('#dlg').open||$('#conf').open)return;
- const tot=indexCerca(),inp=el('input',{type:'text',placeholder:'Cerca seccions, recursos, prompts…',ariaLabel:'Cerca',autocomplete:'off'}),ul=el('ul');let res=[],n=0;
- const tria=x=>{d.close();x.fes()};
- const marca=()=>[...ul.querySelectorAll('button')].forEach((b,i)=>{b.classList.toggle('on',i===n);if(i===n)b.scrollIntoView({block:'nearest'})});
- const pinta=()=>{const w=pla_(inp.value).split(/\s+/).filter(Boolean);res=tot.filter(x=>w.every(p=>x.q.includes(p))).slice(0,30);n=0;
-  ul.replaceChildren(...(res.length?res.map(x=>el('li',{},el('button',{type:'button',onclick:()=>tria(x)},el('span',{textContent:x.t}),el('small',{textContent:x.tipus})))):[el('li',{className:'mut',textContent:'Sense resultats.'})]));marca()};
- inp.oninput=pinta;
- inp.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(res.length){n=(n+(e.key==='ArrowDown'?1:res.length-1))%res.length;marca()}}
-  else if(e.key==='Enter'){e.preventDefault();if(res[n])tria(res[n])}};
- d.replaceChildren(inp,ul);d.onclick=e=>{if(e.target===d)d.close()};d.showModal();pinta();inp.focus()}
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();const d=$('#cerca');d.open?d.close():obreCerca()}});
-{const b=el('button',{type:'button',id:'cercaB',onclick:obreCerca},'Cerca',el('kbd',{textContent:/Mac/.test(navigator.platform)?'⌘ K':'Ctrl K'}));$('#nav').before(b)}
 cfg?start():setup();
 </script></body></html>
