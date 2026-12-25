@@ -202,6 +202,23 @@ html.sense #plega{left:12px;background:#fff;color:var(--ink);border:1px solid va
 .absents{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px;max-height:50vh;overflow:auto;margin-bottom:14px}
 dialog .absents label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400}
 dialog .absents input{display:inline-block;width:18px;height:18px;margin:0;flex:none}
+/* Sol de vacances */
+.vac b.sol{line-height:0}.sol svg{width:38px;height:38px;fill:none;stroke:#c96a1b;stroke-width:1.6;stroke-linecap:round}
+/* Aula: el temporitzador, compacte fora de pantalla completa */
+.two{margin-bottom:18px}.atimer summary{cursor:pointer;font-size:.85rem;text-align:center}.atimer details .row{margin-top:8px}
+:root:not(:fullscreen) .atimer{max-width:520px;padding:14px 18px;gap:8px}
+:root:not(:fullscreen) .atimer .big{font-size:2.6rem}
+:root:not(:fullscreen) .atimer button{font-size:.8rem;padding:4px 10px;min-width:0}
+/* Animacions */
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+@keyframes surt{from{opacity:0;transform:scale(.85)}}
+main.entra>*{animation:entra .35s ease-out both}main.entra>:nth-child(2){animation-delay:.06s}main.entra>:nth-child(n+3){animation-delay:.12s}
+.out.surt{animation:surt .35s ease-out}
+.teams.surt .team{animation:surt .35s ease-out both}.teams.surt .team:nth-child(2n){animation-delay:.1s}.teams.surt .team:nth-child(3n){animation-delay:.18s}
+.sol svg{animation:gira 30s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+button,.card{transition:background-color .2s,box-shadow .2s,transform .1s}button:active{transform:scale(.97)}
+dialog[open]{animation:entra .25s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <button id="plega" type="button">☰</button>
 <script>
@@ -330,7 +347,9 @@ function buildNav(){const n=$('#nav');n.replaceChildren();
   for(const [g,items] of NAV){if(g)n.append(el('small',{className:'ng',textContent:g}));for(const [k,ic] of items)n.append(btn(TABS[k],()=>go(k),k===tab?'on':''))}
   n.append(el('small',{className:'ng',textContent:'Més'}),btn(TABS.notes,()=>go('notes'),tab==='notes'?'on':''),btn('Paperera',()=>go('paperera'),'low'+(tab==='paperera'?' on':'')),
     btn('Sortir',()=>{if(confirm('S’esborrarà la clau d’aquest ordinador.')){localStorage.removeItem(KEY);location.reload()}},'low'));icones()}
+let vist='';
 function render(){
+  const nou=vist!==tab;vist=tab;const mm=$('#main');mm.classList.remove('entra');if(nou){void mm.offsetWidth;mm.classList.add('entra')}
   defaults();buildNav();
   const m=$('#main'),q=$('#q').value.toLowerCase().trim();m.replaceChildren();
   if(q){for(const k of ['cal','corr','tasques','fitxes','diari','prompts','curs','rec','alumnes']){const l=data[k].filter(x=>Object.values(x).join(' ').toLowerCase().includes(q));if(l.length)section(m,TABS[k],k,l)}
@@ -549,7 +568,7 @@ function vacances(){const t=today(),v=data.festius.filter(f=>f.fins>=t&&(/vacan|
 function inici(m){
  const v=vacances(),esq=el('div',{className:'esq'}),dre=el('div',{className:'card'},el('h2',{textContent:'Per fer'}));
  m.append(el('div',{className:'hero'},el('div',{},el('small',{textContent:new Date().toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'})}),el('h1',{textContent:'Hola, Erica'}),el('p',{textContent:'Una cosa cada vegada.'})),
-  v?el('div',{className:'vac'},el('b',{textContent:v[0]}),el('span',{textContent:v[1]})):null),el('div',{className:'dos'},esq,dre));
+  v?el('div',{className:'vac'},el('b',v[0]==='🌴'?{className:'sol',innerHTML:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>'}:{textContent:v[0]}),el('span',{textContent:v[1]})):null),el('div',{className:'dos'},esq,dre));
  now_(esq);avisCorr(esq);avisMail(esq);
  const td=pendents().slice(0,3);
  for(const x of td)dre.append(el('div',{className:'fila p'+rank(x)},btn('○',()=>save(()=>x.fet=true),'tic'),btn(x.t,()=>edit('tasques',x),'nom')));
@@ -664,8 +683,8 @@ X.aula=m=>{
    el('label',{},el('input',{type:'checkbox',checked:AT.snd,onchange:e=>{AT.snd=e.target.checked}}),' So al final')));
  const sel=el('select',{ariaLabel:'Grup',onchange:e=>{aGrp=e.target.value;aPick='';aTeams=null;render()}},...G().map(g=>el('option',{textContent:g})));sel.value=aGrp;
  const l=aNames(),seen=aSeen[aGrp]?.size||0;
- const pick=()=>{if(!l.length){aPick='Sense noms';return render()}const s=aSeen[aGrp]??=new Set();let r=l.filter(n=>!s.has(n));if(!r.length){s.clear();r=l}aPick=r[Math.floor(Math.random()*r.length)];s.add(aPick);render()};
- const teams=ll=>{if(!ll.length){aTeams=null;return render()}const q=ll.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),sz=Math.max(2,aSize||2),k=Math.max(1,Math.floor(q.length/sz)),g=Array.from({length:k},()=>[]);q.forEach((x,i)=>g[i%k].push(x));aTeams=g;render()};
+ const pick=()=>{if(!l.length){aPick='Sense noms';return render()}const s=aSeen[aGrp]??=new Set();let r=l.filter(n=>!s.has(n));if(!r.length){s.clear();r=l}aPick=r[Math.floor(Math.random()*r.length)];s.add(aPick);render();roda('.two>.card:first-child .out',l,aPick)};
+ const teams=ll=>{if(!ll.length){aTeams=null;return render()}const q=ll.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),sz=Math.max(2,aSize||2),k=Math.max(1,Math.floor(q.length/sz)),g=Array.from({length:k},()=>[]);q.forEach((x,i)=>g[i%k].push(x));aTeams=g;render();document.querySelector('.teams')?.classList.add('surt')};
  const demana=()=>{if(!l.length)return teams(l);
   const d=$('#dlg'),fora=aFora[aGrp]??=new Set();
   const caixes=l.map(n=>el('input',{type:'checkbox',value:n,checked:fora.has(n)}));
@@ -677,16 +696,20 @@ X.aula=m=>{
   d.replaceChildren(f);d.showModal();
  };
  const sizeI=el('input',{type:'number',min:2,value:aSize,ariaLabel:'Persones per grup',onchange:e=>{aSize=+e.target.value||3}});
- m.append(timer,
+ m.append(
   el('div',{className:'row aulabar'},el('label',{},'Grup ',sel),G().length?null:el('small',{className:'mut',textContent:'Afegeix un grup a «Alumnes» per usar l’alumne a l’atzar i els grups.'})),
   el('div',{className:'two'},
    el('section',{className:'card'},el('h3',{textContent:'Alumne a l’atzar'}),el('div',{className:'out',textContent:aPick||'—'}),
     el('div',{className:'row'},btn('Triar alumne',pick,'p'),btn('Reiniciar la rodona',()=>{delete aSeen[aGrp];aPick='';render()}),el('small',{className:'mut',textContent:l.length?seen+' de '+l.length+' ja han sortit':''}))),
    el('section',{className:'card'},el('h3',{textContent:'Grups'}),
     aTeams?el('div',{className:'teams'},...aTeams.map((g,i)=>el('div',{className:'team'},el('b',{textContent:'Grup '+(i+1)}),g.join(', ')))):el('div',{className:'out',textContent:'—'}),
-    el('div',{className:'row'},el('label',{},'Persones per grup ',sizeI),btn('Fer grups',demana,'p')))));
+    el('div',{className:'row'},el('label',{},'Persones per grup ',sizeI),btn('Fer grups',demana,'p')))),
+  timer);
+ const mes=el('details',{open:aMes,ontoggle:e=>{aMes=e.target.open}},el('summary',{textContent:'Més temps'}),...[...timer.children].slice(3));timer.append(mes);
  aPaint()};
-const aFora={};
+const aFora={};let aMes=false,rodaT;
+function roda(sel,noms,final){const o=$(sel);clearInterval(rodaT);if(!o||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let n=0;
+ rodaT=setInterval(()=>{if(++n>11){clearInterval(rodaT);o.textContent=final;o.classList.add('surt')}else o.textContent=noms[Math.floor(Math.random()*noms.length)]},75)}
 $('#q').oninput=()=>data&&render();
 cfg?start():setup();
 </script></body></html>
