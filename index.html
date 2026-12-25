@@ -286,6 +286,38 @@ html.sense #plega{left:10px!important}
 .absents{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px;max-height:50vh;overflow:auto;margin-bottom:14px}
 dialog .absents label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400}
 dialog .absents input{display:inline-block;width:18px;height:18px;margin:0;flex:none}
+/* ===== Windows 7 (Aero): només aparença ===== */
+:root{--ink:#1b1b1b;--mut:#4f5b66;--line:#cfd9e4;--blue:#2b6cb0;--blueD:#14497f;--sel:#d6ebfc;--coral:#e08a2e;
+--aero:linear-gradient(#e8f2fc,#c9ddf2 48%,#b7d0ea 52%,#cfe1f4);--btn:linear-gradient(#f6f6f6,#ebebeb 48%,#ddd 52%,#cfcfcf)}
+body{background:linear-gradient(160deg,#1d5c96,#3f8fc4 55%,#8cc3e0) fixed!important;font-family:"Segoe UI",Tahoma,sans-serif!important}
+header{background:#0b2d4ecc!important;border-right:1px solid #ffffff55!important}
+nav button{border:1px solid transparent!important;border-radius:4px!important}
+nav svg{background:#ffffff1f!important;color:#fff!important;border:1px solid #ffffff66!important;border-radius:6px!important}
+nav button.on,nav button:hover,nav button:hover:not(.on){background:linear-gradient(#ffffff55,#ffffff22)!important;border-color:#ffffff88!important}
+main{background:#f4f7fb!important;border:7px solid #c3daf1!important;border-radius:8px;box-shadow:0 0 0 1px #3b5a75,0 12px 32px #0006!important}
+main::before{background:var(--aero)!important;color:#1b1b1b!important;font-weight:400!important}
+button,.top>a{background:var(--btn)!important;color:#1b1b1b!important;border:1px solid #8a8a8a!important;border-radius:3px!important;box-shadow:inset 0 0 0 1px #fff9!important}
+button:not(:disabled):hover{border-color:#3c7fb1!important;background:linear-gradient(#eaf6fd,#d9f0fc 48%,#bee6fd 52%,#a7d9f5)!important}
+button.p,#apunta{background:linear-gradient(#7db9ea,#4a94d6 48%,#2f7cc4 52%,#3d8bd0)!important;color:#fff!important;border-color:#1f5a8c!important}
+button.p:hover,#apunta:hover{filter:brightness(1.08)}
+input,textarea,select{border:1px solid #abc!important;border-radius:2px!important}
+.card,.stats button,.note,.md>.tw,dialog,.esq>.grid .card,.esq>.next{border:1px solid #9db7d1!important;border-radius:6px!important;box-shadow:0 2px 8px #1b3a5a1f!important}
+.card>h3:first-child,.card>h2:first-child{margin:-14px -14px 6px!important;background:var(--aero)!important;color:#1b1b1b!important;font-weight:600!important;border-bottom:1px solid #9db7d1!important;border-radius:5px 5px 0 0!important}
+.esq>.grid .card>h3:first-child{color:#1b1b1b!important}
+h2,.grp>summary,.dos>:nth-child(2) h2,main .grp:nth-of-type(even)>summary{background:none!important;color:var(--blueD)!important;border:0!important;border-bottom:1px solid #b9cde2!important;border-radius:0!important;padding:4px 2px!important}
+.card>h2:first-child{padding:5px 10px!important;background:var(--aero)!important}
+.esq>h2{justify-self:stretch;margin:0!important}
+.hero{background:linear-gradient(#fdfeff,#dcebf9)!important;border:1px solid #9db7d1!important;border-radius:6px!important;box-shadow:none!important}
+.hero h1,.hero p{color:#123a63!important}.hero h1{font-family:"Segoe UI Light","Segoe UI",sans-serif!important;font-weight:300!important;font-size:2rem!important}
+.vac{border:1px solid #b9cde2!important;border-radius:6px!important}
+.cg .ch,.tbl th{background:var(--aero)!important;color:#1b1b1b!important}
+.card.pomo .big,.atimer .big{color:#14497f}
+.pbar i{background:linear-gradient(#b7f0a0,#3cc13c 50%,#22a522)!important}
+.dos .fila .nom{border:0!important;box-shadow:none!important}
+.dos .fila .nom:hover{background:var(--sel)!important;color:#1b1b1b!important}
+.dos .fila .tic{border:1px solid #8a9bab!important;border-radius:2px!important}
+.md>.tw tr.on,.sg button.on{background:var(--sel)!important}
+.tic3.fet{background:#2f7cc4!important;color:#fff!important}.tic3.prog{background:#fbe7a1!important}
 </style></head><body>
 <button id="plega" type="button">☰</button>
 <script>
