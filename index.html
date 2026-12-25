@@ -202,6 +202,19 @@ main.entra>*{animation:entra .3s ease-out both}
 .out.surt{animation:surt .35s ease-out}
 .teams.surt .team{animation:surt .35s ease-out both}
 dialog[open]{animation:entra .2s ease-out}
+/* Celebració: boli vermell dibuixant un check quan s'acaben les correccions */
+.celebra{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#1c1c3314;cursor:pointer;animation:celFons .3s ease-out}
+.celebra svg{width:min(60vw,280px);overflow:visible}
+.celebra .boli{offset-path:path('M58,116 L116,170 L244,44');offset-rotate:0deg;offset-distance:100%;animation:celMou 1.1s cubic-bezier(.3,.6,.3,1)}
+.celebra .traç{stroke-dasharray:100;animation:celTraça 1.1s cubic-bezier(.3,.6,.3,1)}
+.celebra p{font-size:1.3rem;font-weight:600;margin:0;animation:celText .5s ease-out .9s both}
+.celebra small{color:var(--mut);animation:celText .5s ease-out 2.3s both}
+.celebra.surt{animation:celSurt .6s ease-in forwards}
+@keyframes celFons{from{opacity:0}}
+@keyframes celMou{from{offset-distance:0%}}
+@keyframes celTraça{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes celText{from{opacity:0}}
+@keyframes celSurt{to{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <button id="plega" type="button">☰</button>
@@ -233,8 +246,21 @@ function toast(text,desfer){const t=$('#toast');clearTimeout(toastT);
   t.replaceChildren(el('span',{textContent:text}),...(desfer?[btn('Desfer',()=>{t.hidden=true;desfer()})]:[]));t.hidden=false;
   toastT=setTimeout(()=>t.hidden=true,desfer?8000:2500)}
 async function corregit(x,text='Correcció feta'){
+  const eraLUltima=data.corr.length===1&&data.corr.some(i=>i.id===x.id);
   if(!await save(()=>data.corr=data.corr.filter(i=>i.id!==x.id)))return;
-  toast(text+': «'+x.t+'»',()=>save(()=>{if(!data.corr.some(i=>i.id===x.id))data.corr.push(x);data.paperera=data.paperera.filter(p=>p.item.id!==x.id)}))}
+  toast(text+': «'+x.t+'»',()=>save(()=>{if(!data.corr.some(i=>i.id===x.id))data.corr.push(x);data.paperera=data.paperera.filter(p=>p.item.id!==x.id)}));
+  if(eraLUltima)celebra()}
+function tancaCelebra(d){d=d||document.getElementById('celebra');if(!d||d.classList.contains('surt'))return;d.classList.add('surt');setTimeout(()=>d.remove(),650)}
+function celebra(){
+  if(document.getElementById('celebra'))return;
+  const d=el('div',{id:'celebra',className:'celebra',onclick:()=>tancaCelebra(d)});
+  d.innerHTML='<svg viewBox="0 0 300 200" aria-hidden="true">'+
+    '<path class="traç" pathLength="100" d="M58,116 L116,170 L244,44" fill="none" stroke="#B3261E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<g class="boli"><rect x="-38" y="-5" width="30" height="10" rx="3" fill="#2F2F4F"/><polygon points="-8,-6 10,0 -8,6" fill="#B3261E"/><rect x="-46" y="-5" width="8" height="10" rx="2" fill="#97968A"/></g>'+
+    '</svg><p>Tot corregit ✓</p><small>Bona feina. Te’n vas a dormir 😴</small>';
+  document.body.append(d);
+  setTimeout(()=>tancaCelebra(d),4200);
+}
 function buit(icona,text,label,fes){const d=el('div',{className:'buit'});
   d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ICO[icona]||ICO.Notes)+'"/></svg>';
   d.append(el('p',{textContent:text}));if(label)d.append(btn(label,fes,'p'));return d}
