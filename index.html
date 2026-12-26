@@ -208,6 +208,66 @@ html.sense header{display:none}
 html.sense #plega{left:12px;background:#fff;color:var(--ink);border:1px solid var(--line)}
 html.sense main{margin-left:auto;padding-left:60px}
 @media(max-width:760px){header{position:static;width:auto}nav{flex-direction:row;flex-wrap:wrap}nav .ng{display:none}main,html.sense main{margin:0;padding:16px}#plega,html.sense #plega{left:auto;right:12px}html.sense main{padding-top:56px}}
+/* Cada pestanya en una sola vista (ordinador): la pàgina no baixa, les llistes llargues es mouen dins del seu requadre */
+@media(min-width:1000px){
+html,body{height:100%;overflow:hidden}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:auto;padding-top:16px;padding-bottom:16px}
+main>*{flex:none}
+.row.top{margin-bottom:12px}h1{font-size:1.35rem}.tit p{font-size:.85rem;margin:0}
+.card{padding:14px 16px;gap:8px}.card.list{padding:2px 14px}
+.row.sub{margin:4px 0 0}.col{gap:10px}.col>.row.sub{margin:0}
+.item{padding:6px 0}.buit{padding:14px;gap:6px}
+/* Barra lateral */
+header{padding:10px;gap:4px}header img{margin:2px 0 4px 10px}
+nav button{padding:clamp(1px,.55vh,6px) 10px;font-size:.84rem}nav .ng{margin:clamp(2px,1vh,14px) 0 1px 10px}
+#apunta{padding:6px}
+/* L'últim bloc de la pàgina omple l'espai que queda */
+main>.grid,main>.notes,main>.tk-wrap,main>.dos,main>.tres,main>.mailgrid,main>.md-org,main>.hor{flex:1 1 0;min-height:0}
+main>.grid,main>.notes,main>.tk-wrap{overflow:auto}
+main>.grid{grid-auto-rows:max-content;align-content:start}
+.dos,.tres,.mailgrid,.hor{align-items:stretch;grid-template-rows:minmax(0,1fr)}
+.dos>.col,.tres>.col,.mailgrid>*,.hor>*{min-height:0;overflow:auto}
+.col{grid-auto-rows:max-content}
+/* Correccions */
+.fill{display:flex;flex-direction:column}.fill>*{flex:none}
+.fill>.scroll{flex:1 1 0;min-height:60px;overflow:auto;align-content:start}
+/* Tasques */
+.tk-wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0 16px}
+.tk-add{grid-column:1/-1;margin-bottom:12px}
+.tk-cols{min-height:0;overflow:auto}
+.tk{padding:4px 0}.tk-g{padding:10px 16px 2px;margin-bottom:10px}
+/* Organització */
+.sg{align-self:flex-start;margin-bottom:10px}
+.md-org{display:flex;flex-direction:column;gap:10px}
+.md-org>.mod{flex:1 1 0;min-height:0;overflow:auto}.md-org>.mod>*{flex:none}
+.modtabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0}
+.modtabs button{padding:6px 10px;gap:2px;min-width:0}.modtabs button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modtabs button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trimbar .prog-l{margin:0}
+.tbl td{padding:4px 8px}.tbl td small{display:inline;margin-left:6px}
+.hor{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px}
+.setmana{min-width:620px;grid-template-columns:44px repeat(5,minmax(110px,1fr))}
+/* Inici */
+.stats{margin-bottom:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{display:flex;align-items:baseline;gap:8px;padding:8px 14px;white-space:nowrap;overflow:hidden}.stat b{font-size:1.3rem}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.linia .bloc{padding-bottom:10px}
+/* Aula i Pomodoro */
+main[data-tab=aula] .two{margin:0 0 12px}
+.out{min-height:clamp(64px,16vh,200px);padding:10px}
+:root:not(:fullscreen) .atimer .big{font-size:clamp(2.6rem,9vh,5rem)}
+.card.pomo{padding:clamp(12px,3vh,32px);gap:clamp(6px,2vh,20px)}
+.pomo .big{font-size:clamp(3.5rem,17vh,8rem)}
+.card.pomo .row button{padding:6px 16px}.card.pomo .row:nth-child(5){padding-top:10px}
+}
+@media(min-width:1000px){
+.mod>.pbar,.mod>div:has(>.prog-l){display:none}
+.mod .tbl td{padding:1px 8px}.mod .tic3{width:22px;height:22px}.mod .mini{padding:1px 10px}.mod .ib{height:26px}
+.mod>.tw{overflow-y:hidden}
+.crow{padding:2px 10px 2px 14px}.crow .ib{height:28px}.cg .ch{padding:4px 14px}
+.cadd{flex-wrap:nowrap;padding:8px}.cadd input{flex:1 1 180px}.cadd select{flex:0 1 170px}
+}
+@media(min-width:1000px) and (max-height:700px){.tit p{display:none}.linia .bloc{padding-bottom:6px}}
 /* Animacions */
 @keyframes entra{from{opacity:0;transform:translateY(6px)}}
 @keyframes surt{from{opacity:0;transform:scale(.85)}}
@@ -388,7 +448,7 @@ const grid=(k,list)=>el('div',{className:'grid'},...list.map(x=>card(k,x)));
 function section(m,title,k,list,add,esSub){
   (esSub?sub:head)(m,title,add?btn('+ Afegir',()=>edit(k),esSub?'':'p'):null);
   const l=list.length&&(k==='cal'||k==='festius');
-  m.append(l?files_(k,list):list.length?grid(k,list):buit(TABS[k],BUIT[k]||'Encara no hi ha res.',add&&'+ Afegir',()=>edit(k)));
+  m.append(l?Object.assign(files_(k,list),{className:'card list'+(esSub?' scroll':'')}):list.length?grid(k,list):buit(TABS[k],BUIT[k]||'Encara no hi ha res.',add&&'+ Afegir',()=>edit(k)));
 }
 const go=k=>{tab=k;render()};
 const BUIT={cal:'Cap data a la vista. Apunta el pròxim examen o entrega.',tasques:'Cap tasca. Apunta la primera i treu-te-la del cap.',fitxes:'Encara no hi ha cap fitxa. Crea’n una per al pròxim tema.',rec:'Guarda aquí les webs, vídeos i programes que vols retrobar.',alumnes:'Afegeix un grup per poder triar alumnes i fer equips a l’Aula.',festius:'Afegeix els festius perquè el recompte de classes surti bé.',diari:'El diari és buit.'};
@@ -402,7 +462,7 @@ let vist='';
 function render(){
   const nou=vist!==tab;vist=tab;const mm=$('#main');mm.classList.remove('entra');if(nou){void mm.offsetWidth;mm.classList.add('entra')}
   defaults();buildNav();
-  const m=$('#main');m.replaceChildren();
+  const m=$('#main');m.replaceChildren();m.dataset.tab=tab;
   if(tab==='inici')return inici(m);
   if(X[tab])return X[tab](m);
   section(m,TABS[tab],tab,data[tab],true);
@@ -522,8 +582,8 @@ function planView(m,from,to){const t0=today(),a=t0>from?t0:from;
  const sel=per.find(p=>p.h.t+'|'+p.h.grup===modSel);
  const tabs=per.map(p=>{const k=p.h.t+'|'+p.h.grup,n=(data.ra[p.h.t.slice(0,4)]||[]).length;
   return el('button',{type:'button',className:k===modSel?'on':'',ariaPressed:String(k===modSel),onclick:()=>{modSel=k;render()}},el('span',{textContent:p.h.t}),el('small',{textContent:p.h.grup+' · '+p.ses.length+' sessions · '+raFets(p.h)+'/'+n+' RA'}),barra(raFets(p.h),n))});
- m.append(el('div',{className:'card'},barra(...diesTrim(from,to),'Trimestre: dies de classe fets'),el('small',{className:'mut',textContent:'Queden '+scan(a,to).nd+' dies de classe.'})),
-  el('div',{className:'modtabs'},...tabs),modCard(sel.h,sel.ses,mine))}
+ m.append(el('div',{className:'md-org'},el('div',{className:'card trimbar'},barra(...diesTrim(from,to),'Trimestre: dies de classe fets · en queden '+scan(a,to).nd)),
+  el('div',{className:'modtabs'},...tabs),modCard(sel.h,sel.ses,mine)))}
 function editaTrim(){const camps=data.trim.flatMap((t,i)=>[['i'+i,t[0]+': comença',t[1],'date'],['f'+i,t[0]+': acaba',t[2],'date']]);
  form('Dates dels trimestres',camps,v=>{const nou=data.trim.map((t,i)=>[t[0],v['i'+i],v['f'+i]]);
   if(nou.some((t,i)=>t[1]>t[2]||(i&&t[1]<=nou[i-1][2]))){avis('Revisa les dates: cada trimestre ha d’acabar després de començar i no es poden trepitjar.');return false}
@@ -534,11 +594,13 @@ function detall(h){const d=$('#dlg'),c=slot(h,true);
  d.replaceChildren(c,el('div',{className:'row',style:'margin-top:16px;justify-content:flex-end'},btn('Tancar',()=>d.close())));d.showModal()}
 // Redueix la lletra fins que el text cap dins del quadrat
 const ajusta=new ResizeObserver(es=>es.forEach(({target:b})=>{let s=12.5;b.style.fontSize=s+'px';while(s>7.5&&(b.scrollHeight>b.clientHeight||b.scrollWidth>b.clientWidth))b.style.fontSize=(s-=.5)+'px'}));
-function setmana(mine){const PX=64/60,ini=Math.floor(Math.min(...mine.map(h=>mn(h.ini)))/60)*60,fi=Math.ceil(Math.max(...mine.map(h=>mn(h.fi)))/60)*60,alt=(fi-ini)*PX+'px';
+function setmana(mine){const marge=innerWidth>=1000;let PX=64/60;const ini=Math.floor(Math.min(...mine.map(h=>mn(h.ini)))/60)*60,fi=Math.ceil(Math.max(...mine.map(h=>mn(h.fi)))/60)*60;
+ // L'alçada de cada hora s'ajusta a la finestra
+ if(marge)PX=Math.max(.5,Math.min(1.4,(innerHeight-215)/(fi-ini)));const alt=(fi-ini)*PX+'px';
  const g=el('div',{className:'setmana'},el('span'),...DIES.map(d=>el('b',{textContent:d}))),hores=el('div',{className:'hores',style:'height:'+alt});
  for(let t=ini;t<=fi;t+=60)hores.append(el('span',{textContent:t/60+':00',style:'top:'+(t-ini)*PX+'px'}));
  g.append(hores);
- for(const d of DIES){const col=el('div',{className:'dia',style:'height:'+alt}),l=mine.filter(h=>h.dia===d).sort((a,b)=>a.ini.localeCompare(b.ini));
+ for(const d of DIES){const col=el('div',{className:'dia',style:'height:'+alt+';background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px '+60*PX+'px)'}),l=mine.filter(h=>h.dia===d).sort((a,b)=>a.ini.localeCompare(b.ini));
   // Les classes que se solapen es posen en columnes
   let grup=[],fiG=0,cols=[];
   const pinta=()=>{for(const [h,i] of grup){const c=COL[code(h.t)]||(h.t==='Tutoria'?COL[GRUP[(h.grup||'').toUpperCase()]]:null)||'#97968A',dates=h.des||h.fins?(h.des?fd(h.des):'')+' → '+(h.fins?fd(h.fins):''):'';
@@ -552,14 +614,14 @@ function setmana(mine){const PX=64/60,ini=Math.floor(Math.min(...mine.map(h=>mn(
 function horariView(m,from,to){
  m.append(el('div',{className:'row',style:'margin-bottom:12px'},btn('+ Afegir classe',()=>edit('horari'),'p'),btn('Importar horari (.json)',importar)));
  const mine=data.horari.filter(h=>(!h.des||h.des<=to)&&(!h.fins||h.fins>=from));
- if(!mine.length)m.append(buit('Organització','Aquest trimestre encara no té horari.','Importar horari (.json)',importar));
- else m.append(setmana(mine));
- section(m,'Festius i vacances','festius',[...data.festius].sort((a,b)=>a.des.localeCompare(b.des)),true,true)}
+ const cal=mine.length?setmana(mine):buit('Organització','Aquest trimestre encara no té horari.','Importar horari (.json)',importar);
+ const fest=el('div',{className:'col'});section(fest,'Festius i vacances','festius',[...data.festius].sort((a,b)=>a.des.localeCompare(b.des)),true,true);
+ m.append(el('div',{className:'hor'},cal,fest))}
 const X={
  org:m=>{const [sel,from,to]=trimSel();head(m,'Organització',sel,btn('Editar trimestres',editaTrim));
   m.append(el('div',{className:'sg'},...[['pla','Planificació'],['horari','Horari i festius']].map(([k,t])=>btn(t,()=>{osub=k;render()},k===osub?'on':''))));
   osub==='pla'?planView(m,from,to):horariView(m,from,to)},
- corr:m=>{head(m,'Correccions');const esq=el('div',{className:'col'}),dre=el('div',{className:'col'});m.append(el('div',{className:'dos'},esq,dre));corrs(esq);section(dre,'Pròximes dates','cal',proxDates(),true,true)},
+ corr:m=>{head(m,'Correccions');const esq=el('div',{className:'col'}),dre=el('div',{className:'col'});esq.classList.add('fill');dre.classList.add('fill');m.append(el('div',{className:'dos'},esq,dre));corrs(esq);section(dre,'Pròximes dates','cal',proxDates(),true,true)},
  prompts:m=>{const u=uses(),mail=pk==='correu',kindOf=p=>p.kind==='Resposta de correu'?'correu':'prompts',cnt=k=>data.prompts.filter(p=>kindOf(p)===k).length;
   head(m,'Prompts',btn('+ Afegir',()=>edit('prompts',{kind:mail?'Resposta de correu':'Prompt'}),'p'),...(mail?[]:[link('https://chatgpt.com','ChatGPT ↗'),link('https://claude.ai','Claude ↗'),link('https://gemini.google.com','Gemini ↗')]));
   const all=data.prompts.filter(p=>kindOf(p)===pk),cats=[...new Set(all.map(p=>p.cat).filter(Boolean))];
@@ -592,7 +654,7 @@ function corrs(m){
  m.append(el('div',{className:'card cadd'},t,s,btn('+ Afegir',add,'p')));
  const g=new Map();for(const x of data.corr){const k=x.mod||x.grup||'Sense mòdul';if(!g.has(k))g.set(k,[]);g.get(k).push(x)}
  if(!g.size)m.append(buit('Correccions','Tot corregit. Quan recullis una entrega, apunta-la aquí dalt.','Apuntar una correcció',()=>t.focus()));
- m.append(el('div',{className:'col'},...[...g].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,l])=>
+ m.append(el('div',{className:'col scroll'},...[...g].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,l])=>
   el('section',{className:'card cg'},el('div',{className:'ch'},el('b',{textContent:k}),el('span',{textContent:l.length})),
    ...l.sort((a,b)=>(a.des||'').localeCompare(b.des||'')).map(x=>{const d=days(x.des)||0;
     return el('div',{className:'crow'},
@@ -651,14 +713,14 @@ function vacances(){const t=today(),v=data.festius.filter(f=>f.fins>=t&&(/vacan|
  if(!v)return null;const n=-days(v.des);return n>0?[n,(n===1?'dia':'dies')+' per a '+v.t]:['🌴',v.t+': gaudeix-les']}
 const salutacio=()=>{const h=new Date().getHours();return h>=6&&h<14?'Bon dia':h>=14&&h<21?'Bona tarda':'Bona nit'};
 function inici(m){
- const v=vacances(),esq=el('div',{className:'col'}),dre=el('div',{className:'col'}),n=data.corr.length,obertes=pendents(),dates=proxDates(),vell=Math.max(0,...data.corr.map(x=>days(x.des)||0));
+ const v=vacances(),esq=el('div',{className:'col'}),dre=el('div',{className:'col'}),ter=el('div',{className:'col'}),n=data.corr.length,obertes=pendents(),dates=proxDates(),vell=Math.max(0,...data.corr.map(x=>days(x.des)||0));
  const stat=(num,text,on)=>el('button',{type:'button',className:'stat',onclick:on},el('b',{textContent:num}),text);
  const data_=new Date().toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'});
  m.append(el('div',{className:'row top'},el('div',{className:'tit'},el('h1',{textContent:salutacio()+', Erica'}),el('p',{textContent:data_[0].toUpperCase()+data_.slice(1)+' · Una cosa cada vegada.'}))),
   el('div',{className:'stats'},stat(n,n===1?'correcció pendent':'correccions pendents',()=>go('corr')),stat(obertes.length,obertes.length===1?'tasca oberta':'tasques obertes',()=>go('tasques')),
    dates[0]?stat(dia(dates[0].des),dates[0].t,()=>go('corr')):null,v?stat(v[0],v[1],()=>{osub='horari';go('org')}):null),
-  el('div',{className:'dos'},esq,dre));
- avisMail(esq);avui_(esq);
+  el('div',{className:'tres'},esq,dre,ter));
+ avui_(esq);avisMail(ter);
  const tasques=el('section',{className:'card'},el('h2',{textContent:'Per fer'})),td=obertes.slice(0,4);
  for(const x of td){const b=btn('○',()=>save(()=>x.fet=true),'tic');b.ariaLabel='Marcar com a feta: '+x.t;tasques.append(el('div',{className:'fila p'+rank(x)},b,btn(x.t,()=>edit('tasques',x),'nom')))}
  if(!td.length)tasques.append(buit('Tasques','Res pendent. Respira.','+ Apuntar',()=>edit('tasques')));
@@ -669,7 +731,7 @@ function inici(m){
  else corr.append(...Object.entries(per).map(([k,q])=>el('div',{className:'cnt'},el('span',{textContent:k}),el('b',{textContent:q}))),
    el('small',{className:'mut',textContent:vell>0?'La més antiga fa '+vell+(vell===1?' dia.':' dies.'):'Totes són d’avui.'}),
    el('div',{className:'row'},btn('Corregir 25 min',()=>go('pomodoro'),'p'),btn('Veure correccions',()=>go('corr'))));
- esq.append(corr);dre.append(tasques);
+ ter.append(corr);dre.append(tasques);
  if(dates.length)dre.append(el('section',{className:'card'},el('h2',{textContent:'Pròximes dates'}),el('div',{},...dates.slice(0,3).map(x=>{const r=fila('cal',x);r.querySelectorAll('.ib').forEach(b=>b.remove());return r}))))}
 const slotMail=()=>{const t=hm(new Date()),d=data.mail;return [d.h2,d.h1].find(h=>h&&t>=h&&d.fet!==today()+' '+h&&!(h===d.h1&&d.fet===today()+' '+d.h2))};
 function avisMail(m){const h=slotMail();if(!h)return;
@@ -686,8 +748,9 @@ X.tasques=m=>{
  const group=(t,l,c)=>l.length?el('section',{className:'card tk-g '+c},el('h3',{textContent:t+' ('+l.length+')'}),el('ul',{},...l.map(row))):'';
  const late=act.filter(x=>x.lim&&days(x.lim)>0),now=act.filter(x=>x.lim&&days(x.lim)===0),rest=act.filter(x=>!x.lim||days(x.lim)<0);
  head(m,'Tasques',btn('+ Amb data',()=>edit('tasques')));
- m.append(el('div',{className:'tk-wrap'},el('div',{className:'tk-add'},inp,btn('Afegir',add,'p')),group('Endarrerides',late,'red'),group('Avui',now,'blue'),group('Per fer',rest,''),act.length?'':el('p',{className:'mut',textContent:'No tens cap tasca pendent.'}),
-  fets.length?el('details',{className:'grp',open:opn.has('tfetes'),ontoggle:e=>{e.target.open?opn.add('tfetes'):opn.delete('tfetes')}},el('summary',{textContent:'Fetes ('+fets.length+')'}),el('ul',{className:'card tk-g'},...fets.map(row))):''))};
+ m.append(el('div',{className:'tk-wrap'},el('div',{className:'tk-add'},inp,btn('Afegir',add,'p')),el('div',{className:'tk-cols'},group('Endarrerides',late,'red'),group('Avui',now,'blue'),late.length+now.length?'':el('p',{className:'mut',textContent:'Res endarrerit ni per avui.'})),
+  el('div',{className:'tk-cols'},group('Per fer',rest,''),act.length?'':el('p',{className:'mut',textContent:'No tens cap tasca pendent.'}),
+  fets.length?el('details',{className:'grp',open:opn.has('tfetes'),ontoggle:e=>{e.target.open?opn.add('tfetes'):opn.delete('tfetes')}},el('summary',{textContent:'Fetes ('+fets.length+')'}),el('ul',{className:'card tk-g'},...fets.map(row))):'')))};
 const noteCard=x=>{const k=[...String(x.id)].reduce((a,c)=>a+c.charCodeAt(0),0)%4;
  return el('article',{className:'note n'+k+(x.fet?' fet':'')},el('div',{className:'ntxt',textContent:x.t}),
   el('div',{className:'nfoot'},el('small',{textContent:x.tipus}),
@@ -732,7 +795,7 @@ X.corr=m=>{corrBase(m);
  const marks=data.coms.map(c=>el('input',{type:'checkbox',ariaLabel:c.t}));
  const b=btn('Copiar els marcats',()=>{const t=data.coms.filter((c,i)=>marks[i].checked).map(c=>c.t).join(' ');t?clip(t,b):avis('Marca algun comentari.')});
  sub(dre,'Banc de comentaris',btn('+ Afegir',()=>formCom()));
- dre.append(data.coms.length?el('div',{className:'card list'},...data.coms.map((c,i)=>el('div',{className:'item'},marks[i],el('div',{className:'tx'},c.t,c.mod?el('small',{textContent:' · '+c.mod}):null),tb('Editar',()=>formCom(c),'Editar'),del('coms',c))),el('div',{className:'row'},b))
+ dre.append(data.coms.length?el('div',{className:'card list scroll'},...data.coms.map((c,i)=>el('div',{className:'item'},marks[i],el('div',{className:'tx'},c.t,c.mod?el('small',{textContent:' · '+c.mod}):null),tb('Editar',()=>formCom(c),'Editar'),del('coms',c))),el('div',{className:'row'},b))
   :buit('Comentaris','Afegeix les frases que més repeteixes en corregir.','+ Afegir comentari',()=>formCom()))};
 // Un sol prompt per preparar una classe. Si tens un prompt titulat «Preparar classe», s'usa el teu.
 async function preparar(tema,mod,grup,notes){
@@ -807,5 +870,6 @@ X.aula=m=>{
 const aFora={};let aMes=false,rodaT;
 function roda(sel,noms,final){const o=$(sel);clearInterval(rodaT);if(!o||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let n=0;
  rodaT=setInterval(()=>{if(++n>11){clearInterval(rodaT);o.textContent=final;o.classList.add('surt')}else o.textContent=noms[Math.floor(Math.random()*noms.length)]},75)}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(data&&tab==='org'&&osub==='horari'&&!$('#dlg').open)render()},200)});
 cfg?start():setup();
 </script></body></html>
