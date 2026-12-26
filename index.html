@@ -144,11 +144,11 @@ dialog input,dialog textarea,dialog select{display:block;width:100%;margin-top:4
 .mod details summary,.grp>summary{cursor:pointer;font-weight:600;color:var(--blueD)}
 .mod details .chips{margin-top:8px}
 .grp{margin:20px 0}.grp>summary{margin-bottom:12px}
-.tbl td.ck,.mod .tbl th:nth-child(n+4):nth-child(-n+6){text-align:center}
+.tbl td.ck,.mod .tbl th:nth-child(n+3):nth-child(-n+7){text-align:center}
 .tic3{width:26px;height:26px;border-radius:7px;border:1.5px solid #B7B7C6;background:#fff;padding:0;font-size:.85rem;line-height:1}
 .tic3.prog{background:#F8E7AE;border-color:#E9CF74}
 .tic3.fet{background:var(--blue);border-color:var(--blue);color:#fff}
-.rdone td:nth-child(-n+3){color:var(--mut)}.rdone td:first-child b{text-decoration:line-through}
+.rdone td:nth-child(-n+2){color:var(--mut)}.rdone td:first-child b{text-decoration:line-through}
 /* Correccions */
 .cadd{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}
 .cadd input{flex:1 1 100%;min-width:0}.cadd select{flex:1 1 180px}
@@ -284,6 +284,81 @@ dialog[open]{animation:entra .2s ease-out}
 .celebra.surt{opacity:0;transform:translateY(-8px);transition:.3s}
 @keyframes celEntra{from{opacity:0;transform:translateY(-12px)}}
 @keyframes celTraç{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
+
+/* ───── Acabat polit ───── */
+:root{--bg:#F5F5F8;--line:#E6E6EE;--r:14px;--rs:9px;--sh:0 1px 2px #1c1c3308,0 6px 20px -12px #1c1c3326;--red-pen:#D0342C}
+h1{letter-spacing:-.02em}
+.card{box-shadow:var(--sh)}
+button.p{box-shadow:0 4px 10px -6px var(--blue)}
+header{background:linear-gradient(180deg,#2B2B54,#21213F)}
+header img{flex:none;margin:6px 0 18px 8px}
+@media(min-width:761px){#plega{top:12px;left:186px}}
+nav button{position:relative;border-radius:10px}
+nav button.on::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:3px;background:var(--coral)}
+nav svg{transition:transform .18s}nav button:hover svg{transform:scale(1.14)}
+.stat{border-color:var(--line);transition:border-color .18s,box-shadow .18s,transform .18s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px #1c1c3359}
+.pm,.grid>.card,.note{transition:box-shadow .18s,border-color .18s}
+.pm:hover,.grid>.card:hover,.note:hover{border-color:#CFD3E6;box-shadow:0 12px 28px -18px #1c1c3359}
+/* Organització: mòduls a l'esquerra, detall a la dreta */
+.md-org{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px;align-items:start}
+.md-org>.trimbar{grid-column:1/-1}
+.md-org .modtabs{display:flex;flex-direction:column;gap:8px;margin:0;min-width:0}
+.md-org .modtabs button{position:relative;flex:none;gap:5px;padding:11px 14px 11px 18px;min-width:0}
+.md-org .modtabs button::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--c)}
+.md-org .modtabs button span{white-space:normal;line-height:1.3}
+.md-org .modtabs button.on{background:var(--tint)}
+.md-org .mod{border-left-width:1px!important;border-left-color:var(--line)!important;min-width:0}
+/* Alumnes */
+.alu{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:start}
+.alu-g{display:flex;flex-direction:column;gap:8px}
+.alu-g button{position:relative;display:flex;justify-content:space-between;gap:10px;text-align:left;padding:12px 14px 12px 20px;border-radius:var(--r)}
+.alu-g button::before{content:"";position:absolute;left:8px;top:11px;bottom:11px;width:3px;border-radius:3px;background:var(--c)}
+.alu-g button.on{background:var(--tint);border-color:var(--blue)}
+.alu-g small{color:var(--mut);font-weight:400}
+.alu ol{columns:250px;column-gap:28px;margin:4px 0 0;padding-left:28px}
+.alu li{break-inside:avoid;padding:4px 0;border-bottom:1px solid #F0F0F5}
+.alu li::marker{color:#9292A5;font-size:.8rem;font-variant-numeric:tabular-nums}
+/* Insígnies */
+.badges{display:flex;flex-direction:column;gap:2px}
+.badge{display:flex;align-items:center;gap:12px;padding:5px 0}
+.badge i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-style:normal;font-size:1.05rem;background:#EFEFF4;filter:grayscale(1);opacity:.55}
+.badge b{display:block;font-weight:600;line-height:1.3}.badge small{color:var(--mut)}
+.badge.ok i{filter:none;opacity:1;background:var(--tint);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--blue)}
+main.entra .badge.ok i{animation:segell .5s cubic-bezier(.3,1.6,.5,1) .3s both}
+@keyframes segell{from{transform:scale(1.7) rotate(-18deg);opacity:0}}
+/* Animacions */
+main.entra>*:nth-child(2){animation-delay:.05s}main.entra>*:nth-child(3){animation-delay:.1s}main.entra>*:nth-child(4){animation-delay:.15s}
+main.entra .pbar i{animation:omple .8s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes omple{from{width:0}}
+.pbar i{transition:width .4s}
+.md-org .mod,.alu>.card{animation:entra .22s ease-out}
+.pop{animation:pop .4s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(.5)}}
+.crow .tx span{background:linear-gradient(var(--red-pen),var(--red-pen)) 0 58%/0 2px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.boli{position:fixed;z-index:50;width:34px;height:34px;pointer-events:none}
+.celebra circle,.celebra path{stroke:var(--red-pen)}
+@media(max-width:999px){.md-org,.alu{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1000px){
+main{max-width:1240px;margin-left:max(232px,calc(116px + 50% - 620px));padding-top:22px}
+html.sense main{margin-left:auto}
+.row.top{margin-bottom:18px}
+.card{padding:18px 20px;gap:10px}
+.col{gap:14px}
+.md-org{display:grid;grid-template-rows:auto minmax(0,1fr);align-items:stretch}
+.md-org .modtabs{min-height:0;overflow:auto}
+.md-org>.mod{min-height:0;overflow:auto}.md-org>.mod>*{flex:none}
+.mod .tbl td{padding:7px 8px}
+main>.alu{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+.alu>*{min-height:0;overflow:auto}.alu>.card>*{flex:none}
+.tres{gap:18px}
+.card.list{padding:4px 16px;gap:0}.card.cg{padding:0;gap:0}.cg .ch{padding:8px 16px}.card.cadd{padding:10px}
+.mod .tbl td:nth-child(-n+3){white-space:nowrap}.mod .tbl td small{display:block;margin:0}
+}
+@media(min-width:1000px) and (max-width:1199px){.md-org{grid-template-columns:190px minmax(0,1fr)}.mod.card{padding:14px 12px}.mod .tbl td,.mod .tbl th{padding-left:4px;padding-right:4px}.mod .tbl .mini{padding:2px 6px}.alu{grid-template-columns:190px minmax(0,1fr)}}
+.mod .tbl .quan{white-space:nowrap}.mod .tbl .quan small{display:block;margin:0}.mod .tbl .acts .mini{font-size:.95rem;padding:2px 7px}
+.mod .tbl th:nth-child(n+3),.mod .tbl td.ck{padding-left:3px;padding-right:3px}
+.prep{display:block;text-align:left;border:0;border-left:3px solid var(--c);border-radius:0 8px 8px 0;background:var(--soft);padding:8px 12px;font-weight:400}.prep b,.prep span,.prep small{display:block}.prep small{color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <button id="plega" type="button">☰</button>
@@ -314,10 +389,25 @@ let toastT;
 function toast(text,desfer){const t=$('#toast');clearTimeout(toastT);
   t.replaceChildren(el('span',{textContent:text}),...(desfer?[btn('Desfer',()=>{t.hidden=true;desfer()})]:[]));t.hidden=false;
   toastT=setTimeout(()=>t.hidden=true,desfer?8000:2500)}
+const BOLI='<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 31l3-10L23 4a3.5 3.5 0 015 0l2 2a3.5 3.5 0 010 5L13 28z" fill="#D0342C" stroke="#fff" stroke-width="1.5"/><path d="M3 31l3-10 7 7z" fill="#F3D9B8"/><path d="M3 31l1.3-4.4 3.1 3.1z" fill="#D0342C"/></svg>';
+const marcant=new Set();
+// El bolígraf vermell ratlla la correcció abans de treure-la
+async function ratlla(id){
+  const s=document.querySelector('#c-'+CSS.escape(id)+' .tx span');
+  if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  s.scrollIntoView({block:'nearest'});
+  const r=s.getClientRects()[0],p=el('div',{className:'boli'});p.innerHTML=BOLI;document.body.append(p);
+  const o={duration:650,easing:'ease-in-out',fill:'forwards'},y=r.top+r.height*.58-31;
+  p.animate([{left:r.left-3+'px',top:y+'px'},{left:r.right-3+'px',top:y+'px'}],o);
+  s.animate([{backgroundSize:'0% 2px'},{backgroundSize:'100% 2px'}],o);
+  await new Promise(f=>setTimeout(f,800));p.remove()}
 async function corregit(x,text='Correcció feta'){
+  if(marcant.has(x.id))return;marcant.add(x.id);
+  const fet=text==='Correcció feta',marca=today()+' '+x.id;
+  try{if(fet)await ratlla(x.id)}finally{marcant.delete(x.id)}
   const eraLUltima=data.corr.length===1&&data.corr.some(i=>i.id===x.id);
-  if(!await save(()=>data.corr=data.corr.filter(i=>i.id!==x.id)))return;
-  toast(text+': «'+x.t+'»',()=>save(()=>{if(!data.corr.some(i=>i.id===x.id))data.corr.push(x);data.paperera=data.paperera.filter(p=>p.item.id!==x.id)}));
+  if(!await save(()=>{data.corr=data.corr.filter(i=>i.id!==x.id);if(fet)data.fetes=[...(data.fetes||[]),marca].slice(-200)}))return;
+  toast(text+': «'+x.t+'»',()=>save(()=>{if(!data.corr.some(i=>i.id===x.id))data.corr.push(x);data.paperera=data.paperera.filter(p=>p.item.id!==x.id);data.fetes=(data.fetes||[]).filter(f=>f!==marca)}));
   if(eraLUltima)celebra()}
 function celebra(){
   if(document.getElementById('celebra'))return;
@@ -498,8 +588,8 @@ const EXTRA={
  cal:(x,c)=>c.append(el('div',{textContent:x.des+' · '+x.tipus+' · '+x.grup})),
  corr:(x,c,a)=>{c.append(el('div',{textContent:(x.mod||x.grup)+' · fa '+days(x.des)+' dies'}));a.append(btn('Corregit ✓',()=>corregit(x),'p'))},
  tasques:(x,c,a)=>{c.append(el('small',{textContent:x.tipus+(x.lim?' · '+(x.fet?'':days(x.lim)>0?'pendent des del ':days(x.lim)===0?'per avui, ':days(x.lim)===-1?'per demà, ':'abans del ')+fd(x.lim):'')}));if(x.tipus==='Tasca'&&!x.fet){const pr=x.prio||'Normal';if(pr==='Alta')tint(c,'#B3261E');a.append(btn('Prioritat: '+pr.toLowerCase(),()=>save(()=>x.prio=PRIOS[(rank(x)+1)%3])))}a.append(btn(x.fet?'Desmarcar':'Fet ✓',()=>save(()=>x.fet=!x.fet)))},
- fitxes:(x,c)=>{paint(c,x.mod);c.append(el('small',{textContent:x.mod}),el('div',{className:'pre',textContent:x.notes}),/^https?:/i.test(x.url)?link(x.url,'Obrir enllaç ↗'):'',files(x.id));c.append(btn('Preparar classe',()=>preparar(x.t,x.mod,'',x.notes),'p'))}};
-let cat='',trim=0,pk='prompts',osub='pla';
+ fitxes:(x,c)=>{paint(c,x.mod);c.append(el('small',{textContent:x.mod}),el('div',{className:'pre',textContent:x.notes}),/^https?:/i.test(x.url)?link(x.url,'Obrir enllaç ↗'):'',files(x.id))}};
+let popK='',cat='',trim=0,pk='prompts',osub='pla';
 const opn=new Set(),shut=new Set();
 const TRIM0=[['1r trimestre','2026-09-21','2026-12-02'],['2n trimestre','2026-12-03','2027-03-02'],['3r trimestre','2027-03-03','2027-06-23']];
 const ahead=d=>-days(d),mn=s=>+s.slice(0,2)*60+ +s.slice(3,5),fmtH=v=>Math.floor(v/60)+' h'+(v%60?' '+v%60+' min':'');
@@ -554,21 +644,20 @@ function modCard(h,ses,mine){
     ns=done||!avg?'':'≈ '+(Math.round(p.need/avg*2)/2).toString().replace('.',','),
     dt=done?'Fet ✓':p.over?'Queda fora':p.start?fd(p.start)+(p.end!==p.start?' → '+fd(p.end):''):'—';
    const CICLE=['','prog','fet'],ETIQ={'':'pendent',prog:'programat',fet:'fet'};
-   const tk=t=>{const cur=st(r.v[t]),nxt=CICLE[(CICLE.indexOf(cur)+1)%3];
-    const b=btn(cur==='fet'?'✓':cur==='prog'?'●':'',()=>save(()=>(data.control[r.k]??={})[t]=nxt),'tic3'+(cur?' '+cur:''));
-    b.ariaLabel='RA'+r.n+' · '+t+': '+ETIQ[cur]+'. Prem per canviar.';
+   const tk=(t,nom=t)=>{const cur=st(r.v[t]),nxt=CICLE[(CICLE.indexOf(cur)+1)%3];
+    const b=btn(cur==='fet'?'✓':cur==='prog'?'●':'',()=>{popK=r.k+t;save(()=>(data.control[r.k]??={})[t]=nxt)},'tic3'+(cur?' '+cur:''));if(popK===r.k+t){b.classList.add('pop');popK=''}
+    b.ariaLabel='RA'+r.n+' · '+nom+': '+ETIQ[cur]+'. Prem per canviar.';
     return el('td',{className:'ck'},b)};
    return el('tr',{className:done?'rdone':''},
     el('td',{},el('b',{textContent:'RA'+r.n}),r.v.nom?el('div',{className:'mut',textContent:r.v.nom}):null),
-    el('td',{textContent:dt}),el('td',{},hrs,ns?el('small',{textContent:ns+' sessions'}):null),
-    tk('Activitats'),tk('Pràctica'),tk('Examen'),
+    el('td',{className:'quan'},dt,hrs?el('small',{textContent:hrs+(ns?' · '+ns+' ses.':'')}):null),
+    tk('Teoria','Teoria (PDF)'),tk('Presentació'),tk('Activitats'),tk('Pràctica'),tk('Examen'),
     el('td',{className:'acts'},
-     tb('Preparar classe',()=>preparar('RA'+r.n+(r.v.nom?' · '+r.v.nom:''),h.t,h.grup),'Preparar classe'),
      tb('Editar',()=>form('RA'+r.n+' · '+h.t,[['nom','Nom del tema (opcional)',r.v.nom,'',null,true],['h','Hores previstes (opcional; si ho deixes buit, les reparteixo jo)',r.v.h,'number',null,true]],q=>save(()=>{const o=data.control[r.k]??={};o.nom=q.nom;if(q.h)o.h=q.h;else delete o.h})),'Editar')))});
-  c.append(el('div',{className:'tw'},el('table',{className:'tbl'},el('thead',{},el('tr',{},...['RA','Dates','Durada','Activitats','Pràctica','Examen',''].map(t=>el('th',{textContent:t})))),el('tbody',{},...rows))));
+  c.append(el('div',{className:'tw'},el('table',{className:'tbl'},el('thead',{},el('tr',{},...['RA','Dates','Teoria PDF','Presen\u00ADtació','Activi\u00ADtats','Pràctica','Examen',''].map(t=>el('th',{textContent:t})))),el('tbody',{},...rows))));
   c.append(el('small',{className:'mut',textContent:'Prem la casella per passar de pendent (buit) a programat (●, groc) a fet (✓, blau).'}));
   const given=pend.reduce((s,r)=>s+num(r.v.h)*60,0),free=pend.filter(r=>!(num(r.v.h)>0)).length;
-  c.append(el('small',{className:'mut',textContent:!pend.length?'Tots els RA d’aquest mòdul estan fets (activitats, pràctica i examen).':given>tot+1?'⚠ Les hores que has fixat ('+fmtH(Math.round(given))+') superen el que queda ('+fmtH(tot)+').':free?'Queden '+pend.length+' RA pendents: '+fmtH(Math.round((tot-given)/free))+' per cada RA sense hores fixades. Un RA es dona per fet quan tens marcades les tres caselles.':'Hores fixades: '+fmtH(Math.round(given))+' de '+fmtH(tot)+' disponibles.'}))}
+  c.append(el('small',{className:'mut',textContent:!pend.length?'Tots els RA d’aquest mòdul estan fets (activitats, pràctica i examen).':given>tot+1?'⚠ Les hores que has fixat ('+fmtH(Math.round(given))+') superen el que queda ('+fmtH(tot)+').':free?'Queden '+pend.length+' RA pendents: '+fmtH(Math.round((tot-given)/free))+' per cada RA sense hores fixades. Un RA es dona per fet quan tens marcades Activitats, Pràctica i Examen.':'Hores fixades: '+fmtH(Math.round(given))+' de '+fmtH(tot)+' disponibles.'}))}
  if(ses.length)c.append(el('details',{open:opn.has(key),ontoggle:e=>{e.target.open?opn.add(key):opn.delete(key)}},el('summary',{textContent:'Veure les '+ses.length+' sessions'}),el('div',{className:'chips'},...ses.map(s=>el('span',{className:'chip',textContent:sd(s.day)+' · '+s.ini+' ('+fmtH(s.min)+')'})))));
  return c}
 let modSel='';
@@ -581,7 +670,7 @@ function planView(m,from,to){const t0=today(),a=t0>from?t0:from;
  if(!per.some(p=>p.h.t+'|'+p.h.grup===modSel))modSel=per[0].h.t+'|'+per[0].h.grup;
  const sel=per.find(p=>p.h.t+'|'+p.h.grup===modSel);
  const tabs=per.map(p=>{const k=p.h.t+'|'+p.h.grup,n=(data.ra[p.h.t.slice(0,4)]||[]).length;
-  return el('button',{type:'button',className:k===modSel?'on':'',ariaPressed:String(k===modSel),onclick:()=>{modSel=k;render()}},el('span',{textContent:p.h.t}),el('small',{textContent:p.h.grup+' · '+p.ses.length+' sessions · '+raFets(p.h)+'/'+n+' RA'}),barra(raFets(p.h),n))});
+  return el('button',{type:'button',style:'--c:'+(COL[code(p.h.t)]||'#97968A'),className:k===modSel?'on':'',ariaPressed:String(k===modSel),onclick:()=>{modSel=k;render()}},el('span',{textContent:p.h.t}),el('small',{textContent:p.h.grup+' · '+p.ses.length+' sessions · '+raFets(p.h)+'/'+n+' RA'}),barra(raFets(p.h),n))});
  m.append(el('div',{className:'md-org'},el('div',{className:'card trimbar'},barra(...diesTrim(from,to),'Trimestre: dies de classe fets · en queden '+scan(a,to).nd)),
   el('div',{className:'modtabs'},...tabs),modCard(sel.h,sel.ses,mine)))}
 function editaTrim(){const camps=data.trim.flatMap((t,i)=>[['i'+i,t[0]+': comença',t[1],'date'],['f'+i,t[0]+': acaba',t[2],'date']]);
@@ -617,7 +706,16 @@ function horariView(m,from,to){
  const cal=mine.length?setmana(mine):buit('Organització','Aquest trimestre encara no té horari.','Importar horari (.json)',importar);
  const fest=el('div',{className:'col'});section(fest,'Festius i vacances','festius',[...data.festius].sort((a,b)=>a.des.localeCompare(b.des)),true,true);
  m.append(el('div',{className:'hor'},cal,fest))}
+let aluSel='';
 const X={
+ alumnes:m=>{head(m,'Alumnes',btn('+ Afegir grup',()=>edit('alumnes'),'p'));
+  if(!data.alumnes.length)return m.append(buit('Alumnes',BUIT.alumnes,'+ Afegir grup',()=>edit('alumnes')));
+  const g=data.alumnes.find(a=>a.id===aluSel)||data.alumnes[0],noms=a=>a.x.split(',').map(v=>v.trim()).filter(Boolean),l=noms(g);aluSel=g.id;
+  const c1=btn('Copiar llista',()=>clip(l.join('\n'),c1),'p'),c2=btn('Copiar numerada',()=>clip(l.map((n,i)=>(i+1)+'. '+n).join('\n'),c2));
+  m.append(el('div',{className:'alu'},
+   el('div',{className:'alu-g'},...data.alumnes.map(a=>el('button',{type:'button',className:a.id===g.id?'on':'',ariaPressed:String(a.id===g.id),style:'--c:'+(COL[GRUP[a.t.toUpperCase().trim()]]||'#97968A'),onclick:()=>{aluSel=a.id;render()}},el('span',{textContent:a.t}),el('small',{textContent:noms(a).length})))),
+   el('section',{className:'card'},el('div',{className:'row'},el('h2',{textContent:g.t+' · '+l.length+' alumnes'}),el('span',{className:'end'},...acts('alumnes',g))),
+    el('div',{className:'row'},c1,c2),el('ol',{},...l.map(n=>el('li',{textContent:n}))))))},
  org:m=>{const [sel,from,to]=trimSel();head(m,'Organització',sel,btn('Editar trimestres',editaTrim));
   m.append(el('div',{className:'sg'},...[['pla','Planificació'],['horari','Horari i festius']].map(([k,t])=>btn(t,()=>{osub=k;render()},k===osub?'on':''))));
   osub==='pla'?planView(m,from,to):horariView(m,from,to)},
@@ -657,12 +755,12 @@ function corrs(m){
  m.append(el('div',{className:'col scroll'},...[...g].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,l])=>
   el('section',{className:'card cg'},el('div',{className:'ch'},el('b',{textContent:k}),el('span',{textContent:l.length})),
    ...l.sort((a,b)=>(a.des||'').localeCompare(b.des||'')).map(x=>{const d=days(x.des)||0;
-    return el('div',{className:'crow'},
+    return Object.assign(el('div',{className:'crow'},
      Object.assign(btn('Corregit',()=>corregit(x),'tic'),{title:'Marcar com a corregit',ariaLabel:'Corregit: '+x.t}),
-     el('div',{className:'tx',textContent:x.t}),
+     el('div',{className:'tx'},el('span',{textContent:x.t})),
      el('span',{className:'age'+(d>=7?' old':d>=3?' mid':''),textContent:d<=0?'avui':'fa '+d+(d===1?' dia':' dies')}),
      tb('Editar',()=>edit('corr',x),'Editar'),
-     tb('×',()=>corregit(x,'Esborrada'),'Esborrar'))})))))}
+     tb('×',()=>corregit(x,'Esborrada'),'Esborrar')),{id:'c-'+x.id})})))))}
 function scan(from,to){const res=new Map(),t0=today(),nowM=mn(hm(new Date()));let nd=0;
  for(const d=new Date(from+'T12:00:00'),e=new Date(to+'T12:00:00');d<=e;d.setDate(d.getDate()+1)){const day=iso(d);let any=false;
   for(const h of dayList(d)){if(!/^0\d{3}/.test(h.t))continue;let a=mn(h.ini),b=mn(h.fi);if(day===t0)a=Math.max(a,nowM);if(b<=a)continue;any=true;
@@ -710,8 +808,33 @@ function summary(m){const d=new Date(),now=dayList(d).find(h=>h.ini<=hm(d)&&h.fi
  m.append(el('p',{textContent:'Avui: '+dayList(d).length+' blocs · '+week.length+' dates en 7 dies · '+data.corr.length+' correccions pendents'}));
  section(m,now?.t==='Coordinació'?'Hora de coordinació: tasques':'Tasques pendents','tasques',pendents().slice(0,6))}
 function vacances(){const t=today(),v=data.festius.filter(f=>f.fins>=t&&(/vacan|nadal|santa|estiu/i.test(f.t)||days(f.des)-days(f.fins)>=3)).sort((a,b)=>a.des.localeCompare(b.des))[0];
- if(!v)return null;const n=-days(v.des);return n>0?[n,(n===1?'dia':'dies')+' per a '+v.t]:['🌴',v.t+': gaudeix-les']}
+ if(!v)return null;const n=-days(v.des),k=norm(v.t),e=/nadal|navidad|reis/.test(k)?'🎄':/santa|pasqua/.test(k)?'🐣':/estiu|verano/.test(k)?'🏖️':/carnaval|carnestoltes/.test(k)?'🎭':'🌴';return n>0?[e+' '+n,(n===1?'dia':'dies')+' per a '+v.t]:[e,v.t+': gaudeix-les']}
 const salutacio=()=>{const h=new Date().getHours();return h>=6&&h<14?'Bon dia':h>=14&&h<21?'Bona tarda':'Bona nit'};
+function insignies(){
+ const setm=(data.fetes||[]).filter(f=>days(f.slice(0,10))<7).length,pomo=PO.nd===today()?PO.n:0,
+  tard=data.tasques.filter(x=>x.tipus==='Tasca'&&!x.fet&&x.lim&&days(x.lim)>0).length,
+  ras=Object.values(data.control).filter(raDone).length;
+ const l=[['🧹','Taula neta',!data.corr.length,data.corr.length?data.corr.length+' per corregir':'Cap correcció pendent'],
+  ['🖍️','Bolígraf vermell',setm>=5,Math.min(setm,5)+' de 5 correccions en 7 dies'],
+  ['📌','Tot al dia',!tard,tard?tard+(tard===1?' tasca endarrerida':' tasques endarrerides'):'Cap tasca endarrerida'],
+  ['🍅','En ratxa',pomo>=4,Math.min(pomo,4)+' de 4 pomodoros avui'],
+  ['🎓','RA superat',ras>0,ras?ras+' RA acabats':'Completa un RA']];
+ return el('section',{className:'card'},el('h2',{textContent:'Insígnies · '+l.filter(b=>b[2]).length+' de '+l.length}),
+  el('div',{className:'badges'},...l.map(([i,t,ok,d])=>el('div',{className:'badge'+(ok?' ok':'')},el('i',{textContent:i,ariaHidden:'true'}),el('div',{},el('b',{textContent:t}),el('small',{textContent:d}))))))}
+// RA que comencen aviat i encara no tenen la teoria o la presentació
+function perPreparar(){const t0=today(),t=data.trim.find(t=>t0<=t[2]);if(!t)return null;
+ const a=t0>t[1]?t0:t[1],mine=data.horari.filter(h=>/^0\d{3}/.test(h.t)&&(!h.des||h.des<=t[2])&&(!h.fins||h.fins>=t[1])),out=[];
+ for(const h of new Map(mine.map(h=>[h.t+'|'+h.grup,h])).values()){
+  const pend=(data.ra[h.t.slice(0,4)]||[]).map(n=>({n,id:rk(h,n),v:data.control[rk(h,n)]||{}})).filter(r=>!raDone(r.v));
+  for(const p of pla(pend.map(r=>({...r,h:r.v.h})),sessions(h,a,t[2]))){
+   const manca=[['Teoria','teoria'],['Presentació','presentació']].filter(([k])=>st(p.x.v[k])!=='fet').map(f=>f[1]);
+   if(p.start&&ahead(p.start)<=14&&manca.length)out.push({h,n:p.x.n,dia:p.start,manca})}}
+ if(!out.length)return null;
+ out.sort((x,y)=>x.dia.localeCompare(y.dia));
+ const una=x=>el('button',{type:'button',className:'prep',style:'--c:'+(COL[code(x.h.t)]||'#97968A'),onclick:()=>{modSel=x.h.t+'|'+x.h.grup;osub='pla';trim=0;go('org')}},
+  el('b',{textContent:'RA'+x.n+' · '+x.h.grup}),el('span',{textContent:x.h.t}),el('small',{textContent:'Comença '+falta(x.dia)+' · falta '+x.manca.join(' i ')}));
+ return el('section',{className:'card'},el('h2',{textContent:'Per preparar'}),...out.slice(0,4).map(una),
+  out.length>4?el('small',{className:'mut',textContent:'I '+(out.length-4)+' més.'}):null)}
 function inici(m){
  const v=vacances(),esq=el('div',{className:'col'}),dre=el('div',{className:'col'}),ter=el('div',{className:'col'}),n=data.corr.length,obertes=pendents(),dates=proxDates(),vell=Math.max(0,...data.corr.map(x=>days(x.des)||0));
  const stat=(num,text,on)=>el('button',{type:'button',className:'stat',onclick:on},el('b',{textContent:num}),text);
@@ -731,7 +854,7 @@ function inici(m){
  else corr.append(...Object.entries(per).map(([k,q])=>el('div',{className:'cnt'},el('span',{textContent:k}),el('b',{textContent:q}))),
    el('small',{className:'mut',textContent:vell>0?'La més antiga fa '+vell+(vell===1?' dia.':' dies.'):'Totes són d’avui.'}),
    el('div',{className:'row'},btn('Corregir 25 min',()=>go('pomodoro'),'p'),btn('Veure correccions',()=>go('corr'))));
- ter.append(corr);dre.append(tasques);
+ ter.append(corr);esq.append(...[perPreparar(),insignies()].filter(Boolean));dre.append(tasques);
  if(dates.length)dre.append(el('section',{className:'card'},el('h2',{textContent:'Pròximes dates'}),el('div',{},...dates.slice(0,3).map(x=>{const r=fila('cal',x);r.querySelectorAll('.ib').forEach(b=>b.remove());return r}))))}
 const slotMail=()=>{const t=hm(new Date()),d=data.mail;return [d.h2,d.h1].find(h=>h&&t>=h&&d.fet!==today()+' '+h&&!(h===d.h1&&d.fet===today()+' '+d.h2))};
 function avisMail(m){const h=slotMail();if(!h)return;
@@ -742,7 +865,7 @@ X.tasques=m=>{
  const inp=el('input',{type:'text',ariaLabel:'Nova tasca',placeholder:'Què has de fer?'});
  const add=()=>{const v=inp.value.trim();if(!v)return inp.focus();save(()=>data.tasques.push({id:uid(),t:v,tipus:'Tasca',prio:'Normal'}))};
  inp.onkeydown=e=>{if(e.key==='Enter')add()};
- const row=x=>{const d=x.lim?days(x.lim):null,pr=PRIOS[rank(x)],ck=btn(x.fet?'✓':'',()=>save(()=>x.fet=!x.fet),'tk-ck');ck.ariaLabel=(x.fet?'Desmarcar: ':'Marcar com a feta: ')+x.t;
+ const row=x=>{const d=x.lim?days(x.lim):null,pr=PRIOS[rank(x)],ck=btn(x.fet?'✓':'',()=>{popK=x.id;save(()=>x.fet=!x.fet)},'tk-ck');if(popK===x.id){ck.classList.add('pop');popK=''}ck.ariaLabel=(x.fet?'Desmarcar: ':'Marcar com a feta: ')+x.t;
   return el('li',{className:'tk p'+rank(x)+(x.fet?' fet':'')},ck,el('div',{className:'tk-t'},el('span',{textContent:x.t}),x.lim?el('small',{className:d>0&&!x.fet?'late':'',textContent:(d===0?'Avui':d===-1?'Demà':fd(x.lim))}):''),
    x.fet?'':tb(pr,()=>save(()=>x.prio=PRIOS[(rank(x)+1)%3]),'Canviar la prioritat'),tb('✎',()=>edit('tasques',x),'Editar'),tb('×',()=>confirma('Esborrar «'+x.t+'»?',()=>save(()=>data.tasques=data.tasques.filter(i=>i.id!==x.id))),'Esborrar'))};
  const group=(t,l,c)=>l.length?el('section',{className:'card tk-g '+c},el('h3',{textContent:t+' ('+l.length+')'}),el('ul',{},...l.map(row))):'';
@@ -797,15 +920,6 @@ X.corr=m=>{corrBase(m);
  sub(dre,'Banc de comentaris',btn('+ Afegir',()=>formCom()));
  dre.append(data.coms.length?el('div',{className:'card list scroll'},...data.coms.map((c,i)=>el('div',{className:'item'},marks[i],el('div',{className:'tx'},c.t,c.mod?el('small',{textContent:' · '+c.mod}):null),tb('Editar',()=>formCom(c),'Editar'),del('coms',c))),el('div',{className:'row'},b))
   :buit('Comentaris','Afegeix les frases que més repeteixes en corregir.','+ Afegir comentari',()=>formCom()))};
-// Un sol prompt per preparar una classe. Si tens un prompt titulat «Preparar classe», s'usa el teu.
-async function preparar(tema,mod,grup,notes){
- const own=data.prompts.find(p=>norm(p.t)==='prepararclasse');
- const base=own?own.x:'Sóc professora de FP. T’adjunto un PDF sobre el tema «{tema}» del mòdul {modul}, grup {grup}. Fes-me una presentació .pptx amb les meves paraules, clara i amb poc text per diapositiva. Posa a les notes de cada diapositiva el guió per explicar-la i els minuts aproximats. Inclou exemples, preguntes per a la classe i una activitat final. No t’inventis res que no puguis justificar; si falta informació, digues-ho.';
- let txt=base.split('{tema}').join(tema).split('{modul}').join(mod||'').split('{grup}').join(grup||'');
- if(notes)txt+='\n\nLes meves notes: '+notes;
- try{await navigator.clipboard.writeText(txt)}catch(e){return avis('No s’ha pogut copiar.')}
- if(!data.fitxes.some(f=>f.t===tema&&f.mod===mod))await save(()=>data.fitxes.push({id:uid(),t:tema,mod:mod||'',notes:'',url:''}));
- avis('Prompt copiat. Enganxa’l a la IA i adjunta-hi el PDF. Després puja el .pptx a Material, a la fitxa «'+tema+'».')}
 function defaults(){for(const k of ['cal','corr','tasques','fitxes','arxius','paperera'])data[k]??=[];for(const k of ['coms','rubs'])data[k]??=[];data.mail??={h1:'10:00',h2:'17:00',fet:''};data.control??={};data.ra??={};data.trim??=TRIM0.map(t=>[...t])}
 function trash(old){for(const k of ['corr','prompts','curs','rec','alumnes','diari','horari','festius','cal','tasques','fitxes','coms','rubs'])for(const item of old[k]||[])if(!data[k].some(i=>i.id===item.id))data.paperera.unshift({k,item,d:Date.now()});data.paperera.length=Math.min(data.paperera.length,50)}
 $('#nav').before(el('button',{className:'p fs',textContent:'+ Apuntar',id:'apunta',onclick:()=>data&&edit('tasques')}));
