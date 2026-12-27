@@ -154,6 +154,10 @@ dialog label input,dialog textarea,dialog label select{display:block;width:100%;
 .linia-t{display:grid;gap:3px}.linia-t .f{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:8px;font-size:12.5px}
 .linia-t .v{position:relative;height:9px;border-radius:99px;background:var(--tint)}.linia-t .v i{position:absolute;top:0;bottom:0;min-width:8px;border-radius:99px;background:var(--verd)}
 .linia-t .ara{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--coral)}
+.linia-leg{display:flex;gap:14px;font-size:11.5px;color:var(--mut);align-items:center}
+.linia-leg b{font-weight:600}.linia-leg .pt-ara{color:var(--coral)}.linia-leg .pt-prev{color:var(--verd)}
+.linia-dates{display:grid;grid-template-columns:52px minmax(0,1fr);font-size:11px;color:var(--mut)}
+.linia-dates .rng{display:flex;justify-content:space-between}
 .mod details summary{cursor:pointer;font-weight:600}.mod details .chips{margin-top:6px}
 .hor{display:grid;gap:12px}
 .setmana{display:grid;grid-template-columns:46px repeat(5,minmax(0,1fr));min-width:560px}.setmana>b{text-align:center;padding-bottom:4px}
@@ -490,7 +494,7 @@ function modCard(h,ses,mine){
   c=el('article',{className:'card mod'}),key=h.t+'|'+h.grup;paint(c,h.t.slice(0,4));
  c.append(el('div',{className:'row spread'},el('h3',{textContent:h.t+' · '+h.grup}),btn('Editar llista d’RA',()=>form(h.t,[['r','RA separats per comes',ras.join(', '),'',null,true]],q=>save(()=>data.ra[rc]=q.r.match(/\d+/g)||[])))),
   el('div',{className:'chips'},chip(raFets(h)+'/'+ras.length,'RA fets'),chip(fmtH(tot),'de classe'),chip(ses.length,'sessions'),chip(slots.join(' · ')||'—','horari')));
- if(ras.length)c.append(barra(raFets(h),ras.length,'RA fets'),liniaRA(vals,plan));
+ if(ras.length)c.append(barra(raFets(h),ras.length,'RA fets'),el('small',{className:'mut',textContent:'Previsió: si repartim el temps que queda entre els RA pendents, quan tocaria cadascun (no és el que ja has fet).'}),liniaRA(vals,plan));
  if(!ras.length)c.append(el('p',{className:'mut',textContent:'Encara no hi ha cap RA en aquest mòdul. Prem «Editar llista d’RA» i escriu els números (ex. 1, 2, 3).'}));
  else{
   const rows=vals.map(r=>{const done=raDone(r.v),p=plan.get(r.k),hv=num(r.v.h);
@@ -516,10 +520,13 @@ function modCard(h,ses,mine){
  return c}
 let modSel='';
 function liniaRA(vals,plan){const [,a,b]=data.trim[trim-1],t=d=>Math.max(0,Math.min(100,100*(new Date(d)-new Date(a))/(new Date(b)-new Date(a)||1))),ara=today();
- return el('div',{className:'linia-t',role:'img',ariaLabel:'Línia de temps dels RA'},...vals.map(r=>{const p=plan.get(r.k),v=el('div',{className:'v'});
+ const leg=el('div',{className:'linia-leg'},el('span',{className:'pt-ara'},'┃ '),'Avui',el('span',{className:'pt-prev'},'▬ '),'Període previst per a cada RA');
+ const files=vals.map(r=>{const p=plan.get(r.k),v=el('div',{className:'v'});
   if(p?.start)v.append(el('i',{style:'left:'+t(p.start)+'%;width:'+Math.max(1,t(p.end)-t(p.start))+'%',title:fd(p.start)+' → '+fd(p.end)}));
   if(ara>=a&&ara<=b)v.append(el('span',{className:'ara',style:'left:'+t(ara)+'%'}));
-  return el('div',{className:'f'},el('b',{textContent:'RA'+r.n+(raDone(r.v)?' ✓':'')}),v)}))}
+  return el('div',{className:'f'},el('b',{textContent:'RA'+r.n+(raDone(r.v)?' ✓':'')}),v)});
+ const dates=el('div',{className:'linia-dates'},el('span'),el('div',{className:'rng'},el('span',{textContent:'Inici: '+fd(a)}),el('span',{textContent:'Final: '+fd(b)})));
+ return el('div',{className:'linia-t',role:'img',ariaLabel:'Línia de temps dels RA'},leg,...files,dates)}
 function planView(m,from,to){const t0=today(),a=t0>from?t0:from;
  if(t0>to)return m.append(el('p',{textContent:'Aquest trimestre ja ha acabat.'}));
  const mine=data.horari.filter(h=>(!h.des||h.des<=to)&&(!h.fins||h.fins>=from));
