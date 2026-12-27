@@ -2,12 +2,10 @@
 <html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>El meu segon cervell</title>
 <style>
-/* Un sol tema: finestres i botons de gel. Els colors es canvien aquí. */
-:root{--desk:#5B8FD1;--desk2:#86B4E8;--win:#fff;--ratlla:#F2F3F5;--fila:#EAF2FD;--ink:#1B1F24;--mut:#4F5864;--line:#C9CFD8;--vora:#7C848E;--blau:#2F6BC0;--blauT:#1F559E;--tint:#E3EFFD;--coral:#E8776B;--avis:#9C3A2C;--avisF:#FCE7E3;--camp:#fff;
---t1:linear-gradient(#F7F7F7,#D2D5D9);--gel:linear-gradient(#fff 0,#F1F2F4 48%,#DCDFE3 52%,#FDFDFD);--aqua:linear-gradient(#DCEEFF 0,#A4CDFA 48%,#69A8F2 52%,#B4E0FF);--gelT:#1B1F24;--aquaT:#0A1D33}
-:root[data-tema=tarda]{--desk:#8A6F86;--desk2:#D8A58B;--win:#FFF9F1;--ratlla:#F6EEE2;--fila:#F8EBDD;--tint:#F6E6D4;--line:#DCCDBB;--camp:#FFFCF7;--t1:linear-gradient(#FAF3EA,#E3D5C4);--gel:linear-gradient(#FFFCF7 0,#F5EDE2 48%,#E6D9C8 52%,#FBF5EC)}
-:root[data-tema=fosc]{--desk:#0F1C30;--desk2:#1D3354;--win:#23272E;--ratlla:#272C33;--fila:#2B323C;--ink:#EDEFF2;--mut:#B7BEC8;--line:#3D4450;--vora:#59616D;--blau:#2F6BC0;--blauT:#A9CDFA;--tint:#27384F;--avis:#FFC3B8;--avisF:#4A2A27;--camp:#1B1F25;
---t1:linear-gradient(#3A4049,#2B3037);--gel:linear-gradient(#565E69 0,#474E58 48%,#3A4049 52%,#474E58);--aqua:linear-gradient(#5C9BE6 0,#3D7ECF 48%,#2B65B3 52%,#3F82D4);--gelT:#F2F4F7;--aquaT:#fff}
+/* Blau lilós i groc. Els colors es canvien aquí. */
+:root{--desk:#54569F;--cap:#383A7C;--cap2:#46488E;--groc:#F8D255;--grocT:#25265A;--win:#fff;--ratlla:#F4F3FB;--fila:#F1F0FA;--ink:#20213D;--mut:#54567A;--line:#D9D8EC;--vora:#8E8FB8;--blau:#5356A8;--blauT:#40438F;--tint:#E9E8F8;--coral:#E8776B;--avis:#9C3A2C;--avisF:#FCE7E3;--camp:#fff;--btn:#fff;--btnT:#2E3070}
+:root[data-tema=tarda]{--desk:#6E5C93;--cap:#4B3C72;--cap2:#5A4A82;--win:#FFF9EC;--ratlla:#F8F0DF;--fila:#F7EFDC;--tint:#F5EACB;--line:#E2D6BC;--camp:#FFFCF4;--btn:#FFFCF4}
+:root[data-tema=fosc]{--desk:#1E1F45;--cap:#14153A;--cap2:#1A1B42;--win:#2A2B55;--ratlla:#30315E;--fila:#333465;--ink:#F0F0FA;--mut:#BFC0E0;--line:#45467A;--vora:#66689C;--blau:#6E72CC;--blauT:#C9CBFF;--tint:#3C3D73;--avis:#FFC3B8;--avisF:#4A2A27;--camp:#20214A;--btn:#3A3B70;--btnT:#F0F0FA}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0}
 body{font:15px/1.5 'Lucida Grande','Lucida Sans Unicode','Lucida Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;background:var(--desk)}
@@ -181,6 +179,68 @@ dialog label input,dialog textarea,dialog label select{display:block;width:100%;
 .absents{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;max-height:50vh;overflow:auto;margin-bottom:14px}dialog .absents label{display:flex;align-items:center;gap:8px;margin:0;font-weight:400}dialog .absents input{display:inline-block;width:18px;margin:0}
 :root:fullscreen :is(header,#sub,.fs,.llums){display:none!important}:root:fullscreen .barra{grid-template-columns:0 minmax(0,1fr) auto}:root:fullscreen .out{font-size:64px;min-height:190px}
 
+/* ── Estil pla: blau lilós i groc ── */
+body{background:var(--desk)}body::before{display:none}
+input,textarea,select{box-shadow:none}
+button{background:var(--btn);color:var(--btnT);box-shadow:none;border-radius:10px}
+button:not(:disabled):hover{filter:brightness(.95)}
+button.p,#sub button.on,.sg button.on,.modtabs button.on,.alu-g button.on,.tk.fet .tk-ck,.tic3.fet{background:var(--groc);color:var(--grocT);border-color:#C79F1F}
+button.p{font-weight:700}
+.tic,.tk-ck,.tic3{background:var(--btn)}
+.tic3.prog{background:var(--tint);color:var(--blauT);border:2px dashed var(--blau)}
+header,#sub{background:var(--cap);border:0}
+header{border-bottom:4px solid var(--groc)}
+#sub{background:var(--cap2);gap:6px}
+#nav button{color:#fff;background:none;border-radius:10px}
+#nav button.on{background:var(--groc);color:var(--grocT)}
+#sub button,#sub button:first-child,#sub button:last-child{border-radius:99px;margin:0;border-color:transparent}
+#sub button:not(.on){background:transparent;color:#fff}
+.card,.row.top,.row.sub,main>.buit,main>.col>.buit,.aulabar{border:0;border-radius:14px;box-shadow:0 6px 18px #14153A40}
+.card{border-top:5px solid var(--groc)}
+.barra{background:none;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0;padding:7px 12px}
+.card.plegada>.barra{border-radius:10px}
+.llums{gap:3px}
+.llums button{width:16px;height:16px;border:0;border-radius:50%;background:var(--tint)!important;color:var(--blauT);box-shadow:none;font:700 12px/1 system-ui,sans-serif}
+.llums button:nth-child(1)::before{content:"×"}.llums button:nth-child(2)::before{content:"–"}.llums button:nth-child(3)::before{content:"+"}
+.llums button:hover{background:var(--groc)!important;color:var(--grocT)}
+h1,h2,h3{color:var(--blauT)}
+.dbox,.stp i{background:var(--groc);color:var(--grocT)}
+.pbar{border:0;background:var(--tint)}
+.pbar i,.linia-t .v i{background:var(--groc);border-color:#C79F1F}
+.cami .marca{background:var(--blau);border:3px solid var(--groc)}
+.anella{background:radial-gradient(closest-side,var(--win) 68%,transparent 70%),conic-gradient(var(--groc) var(--p),var(--tint) 0)}
+.modtabs button{border-left:6px solid var(--c)}
+.alu-g button{border-left:6px solid var(--c)}
+main>p,main>p.mut{color:#fff}
+.col>.buit,.hor .col>.buit,.mailgrid>.buit{background:var(--win);border-radius:14px}
+#descans{background:var(--cap)}
+#descans h1{color:var(--groc)}
+
+/* ── Menú lateral ── */
+body{flex-direction:row}
+main{flex:1;min-width:0}
+#lat{width:210px;flex:none;position:sticky;top:0;align-self:flex-start;height:100vh;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;background:var(--cap);border-right:4px solid var(--groc);padding-top:52px;z-index:20}
+body.sense-menu #lat{display:none}
+body.sense-menu main{padding-left:60px}
+#plegar{position:fixed;top:10px;left:10px;z-index:25;width:38px;height:36px;padding:0;background:var(--groc);color:var(--grocT);border:0;font-size:18px}
+header,#sub{flex:none;flex-direction:column;flex-wrap:nowrap;align-items:stretch;background:none;border:0;padding:6px 10px;gap:4px}
+header{flex:1 0 auto}
+#nav,#eines{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px}
+#nav button{justify-content:flex-start;padding:8px 14px}
+#eines{margin:auto 0 0;padding:14px 0 6px;gap:8px}
+#sub{order:0;border-top:1px solid #fff3;margin:8px 10px 0;padding:10px 0 0;justify-content:flex-start}
+#sub button,#sub button:first-child,#sub button:last-child{justify-content:flex-start;border-radius:10px;padding:6px 14px 6px 22px}
+/* Ordre: zones, seccions i, a baix, les eines */
+header{display:contents}
+#nav{order:1;padding:0 10px}#sub{order:2}#eines{order:3;margin-top:auto;padding:14px 10px 12px}
+@media(max-width:699px){
+#lat{position:fixed;left:0;top:0;z-index:35;box-shadow:8px 0 24px #0006}
+#plegar{z-index:36}
+main,body.sense-menu main{padding-top:56px;padding-left:10px}
+}
+:root:fullscreen :is(#lat,#plegar){display:none!important}
+:root:fullscreen body.sense-menu main{padding-left:16px}
+
 /* Animacions */
 @keyframes entra{from{opacity:0;transform:translateY(8px) scale(.99)}}
 @keyframes surt{from{opacity:0;transform:scale(.85)}}
@@ -207,8 +267,9 @@ main>.notes,main>.tk-wrap,main>.grid{overflow:auto}.grid{grid-auto-rows:max-cont
 @media(max-width:600px){#eines{margin-left:0}main{padding:10px 10px 72px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><nav id="nav" aria-label="Zones"></nav><div id="eines"><button id="pomoMini" class="mini" type="button" hidden></button><button id="apunta" class="p mini" type="button">+ Apuntar</button><button id="tema" class="mini" type="button"></button></div></header>
-<nav id="sub" aria-label="Seccions"></nav>
+<button id="plegar" type="button" aria-controls="lat">☰</button>
+<div id="lat"><header><nav id="nav" aria-label="Zones"></nav><div id="eines"><button id="pomoMini" class="mini" type="button" hidden></button><button id="apunta" class="p mini" type="button">+ Apuntar</button><button id="tema" class="mini" type="button"></button></div></header>
+<nav id="sub" aria-label="Seccions"></nav></div>
 <main id="main"></main><dialog id="dlg"></dialog><dialog id="conf"></dialog>
 <div id="descans" hidden><div class="rellotge"></div><h1>Ara toca descansar</h1><div>La feina és guardada. No cal que hi pensis.</div><button type="button">Tornar a la feina</button></div>
 <span id="msg" role="status"></span><div id="toast" role="status" hidden></div>
@@ -764,7 +825,7 @@ function finestres(m){for(const c of m.querySelectorAll('.card')){const h=c.firs
   c.prepend(barra_);barra_.append(h,el('span'));c.classList.toggle('plegada',plegades.has(nom));c.hidden=ocultes.has(nom)}}
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.card.gran')?.classList.remove('gran')});
 function descansa(v){const d=$('#descans');try{v?localStorage.setItem('descans','1'):localStorage.removeItem('descans')}catch(e){}
-  d.hidden=!v;for(const s of ['header','#sub','#main'])$(s).inert=v;if(v){rellotge();d.querySelector('button').focus()}}
+  d.hidden=!v;for(const s of ['#lat','#plegar','#main'])$(s).inert=v;if(v){rellotge();d.querySelector('button').focus()}}
 function rellotge(){const r=$('#descans .rellotge');if(r)r.textContent=hm(new Date())}
 setInterval(rellotge,10000);
 $('#descans button').onclick=()=>confirma('La feina pot esperar. Segur que vols tornar-hi?',()=>descansa(false),'Sí, hi torno');
@@ -849,5 +910,12 @@ const aFora={};let rodaT;
 function roda(sel,noms,final){const o=$(sel);clearInterval(rodaT);if(!o||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let n=0;
  rodaT=setInterval(()=>{if(++n>11){clearInterval(rodaT);o.textContent=final;o.classList.add('surt')}else o.textContent=noms[Math.floor(Math.random()*noms.length)]},75)}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(data&&tab==='org'&&osub==='horari'&&!$('#dlg').open)render()},200)});
+// Menú lateral: es pot amagar i recorda com l'has deixat
+const estret=matchMedia('(max-width:699px)');
+function menu(obert){document.body.classList.toggle('sense-menu',!obert);const b=$('#plegar');b.ariaExpanded=String(obert);b.title=b.ariaLabel=obert?'Amagar el menú':'Mostrar el menú'}
+{let v;try{v=localStorage.getItem('menu')}catch(e){}menu(!estret.matches&&v!=='0')}
+$('#plegar').onclick=()=>{const obre=document.body.classList.contains('sense-menu');menu(obre);if(!estret.matches)try{localStorage.setItem('menu',obre?'1':'0')}catch(e){}};
+// Al mòbil el menú es tanca en triar una secció o tocar fora
+document.addEventListener('click',e=>{if(!estret.matches||e.target.closest('#plegar'))return;if(e.target.closest('#sub button,#apunta')||!e.composedPath().some(n=>n.id==='lat'))menu(false)});
 cfg?start():setup();
 </script></body></html>
