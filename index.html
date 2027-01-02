@@ -102,6 +102,23 @@ dialog label input,dialog textarea,dialog label select{display:block;width:100%;
 .vac b{font-size:30px;line-height:1.1;margin-right:8px}.vac .pbar{height:5px;background:#1c1c3322;margin-top:3px}.vac .pbar i{background:var(--lila)}
 .esq{display:flex;flex-wrap:wrap;gap:12px;min-width:0}.esq>.avis{flex:1 1 220px}.esq>.classe{flex:0 0 100%}
 .dre{display:grid;gap:12px;align-content:start;min-width:0}
+.dia-col{display:flex;flex-direction:column;gap:10px;min-width:0}.dia-col>h2{margin:2px 0 0 2px}
+.ruta{position:relative;display:flex;flex-direction:column}
+.ruta-fila{position:relative;display:flex;gap:14px;padding:0 0 16px}
+.ruta-fila:last-child{padding-bottom:0}
+.ruta-fila::before{content:'';position:absolute;left:66px;top:24px;bottom:-16px;width:2px;background:var(--line)}
+.ruta-fila:last-child::before{display:none}
+.ruta-fila.fet::before{background:var(--verd)}
+.ruta-hora{flex:0 0 52px;text-align:right;padding-top:9px;line-height:1.2}
+.ruta-hora b{display:block;font-size:14px}
+.ruta-punt{flex:none;width:16px;height:16px;border-radius:50%;margin-top:13px;background:var(--c,#97968A);box-shadow:0 0 0 4px var(--win)}
+.ruta-fila.fet .ruta-punt{background:var(--verd)}
+.ruta-fila.ara .ruta-punt{box-shadow:0 0 0 4px var(--win),0 0 0 4px var(--c,#97968A)}
+.ruta-cos{flex:1;min-width:0;background:var(--win);border-radius:10px;box-shadow:var(--ombra);padding:9px 14px;overflow-wrap:anywhere}
+.ruta-fila.ara .ruta-cos{border-left:4px solid var(--c,#97968A);padding-left:10px}
+.ruta-fila.fet .ruta-cos{opacity:.55}
+.ruta-tit{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ruta-now{background:var(--coral);color:#fff;border-radius:99px;padding:0 9px;font-size:11px;font-weight:700;white-space:nowrap}
 .casa .card.classe{background:none;box-shadow:none;padding:0;gap:4px}.casa .card.classe>.barra{margin:0;padding:0;min-height:0;border:0}
 .proxima{background:var(--lila);color:#fff;border-left:6px solid var(--coral);border-radius:10px;padding:11px 20px}.proxima b{display:block;font-size:18px}.proxima a{color:#fff;text-decoration:underline}
 .casa .avis{border-top:4px solid var(--sky);align-self:stretch}.casa .avis.corregir{border-top-color:var(--coral)}
@@ -729,17 +746,33 @@ function classe(){const d=new Date();let list=dayList(d).filter(h=>h.fi>hm(d)),n
  return el('section',{className:'card classe'},el('h2',{textContent:!avui?'Pròxima classe':h.ini<=hm(d)?'Ara':'A continuació'}),
   el('div',{className:'proxima'},el('b',{textContent:h.ini+'–'+h.fi+' · '+h.t}),el('div',{textContent:[avui?'':d.toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'}),h.grup,h.aula].filter(Boolean).join(' · ')}),
    /^https?:\/\//i.test(h.url)?el('a',{href:h.url,target:'_blank',rel:'noopener noreferrer',textContent:'Obrir classe ↗'}):null))}
-function inici(m){
- const avui=new Date().toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'}),td=pendents().filter(x=>!(x.amaga>today())).slice(0,3);
+// La ruta del dia: cada classe d'avui com una parada, en ordre, amb l'hora actual marcada
+function rutaDia(){
+ const d=new Date(),nowM=mn(hm(d)),list=dayList(d);
+ if(!list.length)return buit('buit','Avui no tens cap classe programada.','Anar a l’horari',()=>{osub='horari';go('org')});
+ return el('div',{className:'ruta',role:'list',ariaLabel:'Classes d’avui'},...list.map(h=>{
+  const a=mn(h.ini),b=mn(h.fi),estat=nowM>=b?'fet':nowM>=a?'ara':'',c=COL[code(h.t)]||'#97968A';
+  return el('div',{className:'ruta-fila '+estat,role:'listitem'},
+   el('div',{className:'ruta-hora'},el('b',{textContent:h.ini}),el('small',{textContent:h.fi})),
+   el('div',{className:'ruta-punt',style:'--c:'+c}),
+   el('div',{className:'ruta-cos',style:'--c:'+c},
+    el('div',{className:'ruta-tit'},el('b',{textContent:h.t}),estat==='ara'?el('span',{className:'ruta-now',textContent:'Ara'}):estat==='fet'?el('small',{textContent:'Fet ✓'}):null),
+    el('div',{className:'mut',textContent:[h.grup,h.aula].filter(Boolean).join(' · ')||'—'}),
+    /^https?:\/\//i.test(h.url)?el('a',{href:h.url,target:'_blank',rel:'noopener noreferrer',textContent:'Obrir classe ↗'}):null))}))}
+function tasquesCard(){
+ const td=pendents().filter(x=>!(x.amaga>today())).slice(0,3);
  const tasques=el('section',{className:'card'},el('h2',{textContent:'Per fer'}),el('div',{},...td.map(x=>{const f=el('div',{className:'fila p'+rank(x)});
   const b=btn('',()=>fesTasca(x,f),'tic');b.innerHTML=CHECK;b.ariaLabel='Marcar com a feta: '+x.t;
   f.append(b,btn(x.t,()=>edit('tasques',x),'nom'),btn('Demà',()=>perDema(x),'mini'));return f})));
  if(!td.length)tasques.append(el('p',{className:'mut',textContent:'Res pendent. Respira.'}));
  tasques.append(btn('Totes les tasques',()=>go('tasques')));
+ return tasques}
+function inici(m){
+ const avui=new Date().toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'});
  m.append(el('div',{className:'casa'},
-  el('div',{className:'hero'},el('div',{},el('small',{style:'color:#fff',textContent:avui}),el('h1',{textContent:salutacio()+', Erica'}),el('p',{textContent:'Una cosa cada vegada.'})),compte()),
-  el('div',{className:'esq'},classe(),...avisos()),
-  el('div',{className:'dre'},tasques,el('div',{className:'botons'},btn('Aparcar una preocupació',aparca),btn('Descansar',()=>descansa(true))))))}
+  el('div',{className:'hero'},el('div',{},el('small',{style:'color:#fff',textContent:avui}),el('h1',{textContent:salutacio()+', Erica'}),el('p',{textContent:'El teu pla d’avui.'})),compte()),
+  el('div',{className:'dia-col'},el('h2',{textContent:'El dia, pas a pas'}),rutaDia()),
+  el('div',{className:'dre'},...avisos(),tasquesCard(),el('div',{className:'botons'},btn('Aparcar una preocupació',aparca),btn('Descansar',()=>descansa(true))))))}
 const clip=async(t,b)=>{try{await navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='Copiat ✓';setTimeout(()=>b.textContent=o,1500)}catch(e){avis('No s’ha pogut copiar.')}};
 X.tasques=m=>{
  const all=data.tasques.filter(x=>x.tipus==='Tasca'),act=all.filter(x=>!x.fet).sort((a,b)=>rank(a)-rank(b)||String(a.lim||'9').localeCompare(String(b.lim||'9'))),fets=all.filter(x=>x.fet);
